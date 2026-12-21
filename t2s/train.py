@@ -15,6 +15,7 @@ import math
 import os
 import platform
 import random
+import shutil
 import time
 from pathlib import Path
 
@@ -25,6 +26,20 @@ from .prompt import messages
 MODEL = "Qwen/Qwen3-0.6B"
 REVISION = "c1899de289a04d12100db370d81485cdf75e47ca"
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+
+def memory_mb() -> dict:
+    """Current and peak resident memory of this process, in MB (Linux), for the log."""
+    out = {}
+    try:
+        with open("/proc/self/statm") as f:
+            out["rss_mb"] = round(int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 2**20)
+        import resource
+
+        out["peak_rss_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
+    except (OSError, ImportError, ValueError):
+        pass
+    return out
 
 
 def read_jsonl(path: Path, limit: int | None = None) -> list[dict]:
@@ -97,6 +112,7 @@ def cpu_name() -> str:
 
 
 @torch.no_grad()
+@torch.no_grad()
 def mean_loss(model, encoded: list[dict], pad_id: int, batch_size: int, bf16: bool) -> float:
     model.eval()
     total, tokens = 0.0, 0
@@ -160,12 +176,13 @@ def main() -> None:
     warmup = max(1, int(0.03 * total_steps))
     val_before = mean_loss(model, val_enc, pad_id, args.batch_size, args.bf16)
     print(f"train examples {len(train_enc)} | steps {total_steps} | trainable {trainable:,} of {total_params:,} | "
-          f"val loss before {val_before:.4f}", flush=True)
+          f"val loss before {val_before:.4f} | memory {memory_mb()}", flush=True)
 
     model.train()
     log, seen, step, running = [], 0, 0, []
     t_train = time.time()
     stopped_early = False
+    last_save = time.time()
     for i, b in enumerate(plan):
         x = collate(b, pad_id)
         with torch.autocast("cpu", dtype=torch.bfloat16, enabled=args.bf16):
@@ -183,10 +200,15 @@ def main() -> None:
             if step % 10 == 0 or step == total_steps:
                 elapsed = time.time() - t_train
                 entry = {"step": step, "examples": seen, "loss": sum(running) / len(running),
-                         "lr": opt.param_groups[0]["lr"], "examples_per_s": seen / elapsed}
+                         "lr": opt.param_groups[0]["lr"], "examples_per_s": seen / elapsed, **memory_mb()}
                 log.append(entry)
                 running = []
                 print(json.dumps(entry), flush=True)
+            if time.time() - last_save > 30 * 60:
+                # A checkpoint every 30 minutes, so a crash late in a long run keeps most of it.
+                model.save_pretrained(args.out / "checkpoint")
+                (args.out / "checkpoint" / "progress.json").write_text(json.dumps(log[-1] if log else {}))
+                last_save = time.time()
             if (time.time() - t_start) / 60 > args.max_minutes:
                 stopped_early = True
                 print(f"time budget reached after {seen} examples", flush=True)
@@ -196,6 +218,7 @@ def main() -> None:
     val_after = mean_loss(model, val_enc, pad_id, args.batch_size, args.bf16)
     args.out.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(args.out)
+    shutil.rmtree(args.out / "checkpoint", ignore_errors=True)
 
     import peft
     import transformers
@@ -209,7 +232,7 @@ def main() -> None:
         "train_seconds": round(train_seconds, 1), "examples_per_second": round(seen / train_seconds, 3),
         "val_loss_before": round(val_before, 4), "val_loss_after": round(val_after, 4),
         "cpu": cpu_name(), "threads": torch.get_num_threads(), "torch": torch.__version__,
-        "transformers": transformers.__version__, "peft": peft.__version__, "log": log,
+        "transformers": transformers.__version__, "peft": peft.__version__, **memory_mb(), "log": log,
     }
     (args.out / "train_log.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in summary.items() if k != "log"}, indent=2))

@@ -3,6 +3,8 @@ name: Experiment
 # Full run: prepare data -> LoRA training (one CPU job) -> generation by every system,
 # split into shards that run in parallel -> execution-based scoring.
 # Smoke test: train_examples=64, train_minutes=5, test_limit=16.
+# base_run: reuse the data split and the base models' predictions from an earlier run
+# (same commit inputs), so only the LoRA side runs again.
 on:
   workflow_dispatch:
     inputs:
@@ -19,9 +21,13 @@ on:
         description: bfloat16 autocast for training and generation
         type: boolean
         default: true
+      base_run:
+        description: Run id whose data split and base-model predictions to reuse (empty = run them)
+        default: ""
 
 permissions:
   contents: read
+  actions: read
 
 env:
   PYTHONUNBUFFERED: "1"
@@ -37,7 +43,16 @@ jobs:
         with:
           python-version: "3.12"
       - name: Download the pinned dataset and split it by schema
+        if: ${{ !inputs.base_run }}
         run: python -m t2s.data --out data --cache .cache
+      - name: Reuse the data split of run ${{ inputs.base_run }}
+        if: ${{ inputs.base_run }}
+        uses: actions/download-artifact@v8
+        with:
+          name: data
+          path: data
+          run-id: ${{ inputs.base_run }}
+          github-token: ${{ github.token }}
       - uses: actions/upload-artifact@v7
         with:
           name: data
@@ -67,17 +82,24 @@ jobs:
       - name: CPU
         run: lscpu | grep -E "Model name|^CPU\(s\)|Flags" | cut -c1-300
       - name: Train the LoRA adapter
+        # Low priority, so the runner's own agent always gets CPU time; a capped
+        # number of malloc arenas keeps memory from creeping up over a long run.
+        env:
+          MALLOC_ARENA_MAX: "2"
         run: >
-          python -m t2s.train --data data --out out/lora
+          nice -n 10 python -m t2s.train --data data --out out/lora
           --examples ${{ inputs.train_examples }} --max-minutes ${{ inputs.train_minutes }}
           ${{ inputs.bf16 && '--bf16' || '' }}
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: adapter
           path: out/lora/
+          if-no-files-found: warn
 
   generate-base:
     needs: prepare
+    if: ${{ !inputs.base_run }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -155,6 +177,7 @@ jobs:
 
   score:
     needs: [generate-base, generate-lora]
+    if: ${{ !cancelled() && needs.generate-lora.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.generate-base.result) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -174,6 +197,15 @@ jobs:
           pattern: preds-*
           path: preds
           merge-multiple: true
+      - name: Base-model predictions from run ${{ inputs.base_run }}
+        if: ${{ inputs.base_run }}
+        uses: actions/download-artifact@v8
+        with:
+          pattern: preds-base-*
+          path: preds
+          merge-multiple: true
+          run-id: ${{ inputs.base_run }}
+          github-token: ${{ github.token }}
       - name: Score by execution
         run: >
           python -m t2s.score --preds preds --systems base-0.6b lora-0.6b base-1.7b
