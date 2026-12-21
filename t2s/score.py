@@ -123,7 +123,7 @@ def main() -> None:
         lo, hi = c["difference_ci95"]
         lines += ["", f"**{a} vs {b}:** {100 * c['difference']:+.1f} points "
                   f"(95% CI {100 * lo:+.1f} to {100 * hi:+.1f}); "
-                  f"{c[f'right_only_in_{a}']} examples right only in {a}, {c[f'right_only_in_{b}']} right only in {b}."]
+                  f"right only in {a}: {c[f'right_only_in_{a}']}, right only in {b}: {c[f'right_only_in_{b}']}."]
     cats = sorted({c for m in per_system.values() for c in m["by_category"]})
     lines += ["", "## By query type (execution accuracy)", "",
               "| Query type | n | " + " | ".join(per_system) + " |", "|---|---|" + "---|" * len(per_system)]
