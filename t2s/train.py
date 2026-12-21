@@ -111,25 +111,46 @@ def cpu_name() -> str:
     return platform.processor() or platform.machine()
 
 
-@torch.no_grad()
+def answer_loss_sum(model, x: dict, bf16: bool) -> tuple[torch.Tensor, int]:
+    """Summed cross-entropy over the answer tokens, and how many there are.
+
+    Same value as the model's own loss, but the output layer (151,936 words wide) runs only
+    at positions that have a label, about one in eight. Computing it at every position took
+    most of the memory: 9-12 GB of a 16 GB runner, which a 5-hour run did not survive.
+    """
+    base = model.get_base_model()  # LoRA layers are injected in place, so they still apply
+    labels = x["labels"][:, 1:]
+    keep = labels != -100
+    with torch.autocast("cpu", dtype=torch.bfloat16, enabled=bf16):
+        hidden = base.model(input_ids=x["input_ids"], attention_mask=x["attention_mask"]).last_hidden_state
+        logits = base.lm_head(hidden[:, :-1][keep])
+    loss = torch.nn.functional.cross_entropy(logits.float(), labels[keep], reduction="sum")
+    return loss, int(keep.sum())
+
+
 @torch.no_grad()
 def mean_loss(model, encoded: list[dict], pad_id: int, batch_size: int, bf16: bool) -> float:
     model.eval()
     total, tokens = 0.0, 0
     for b in batches(encoded, batch_size, seed=0):
-        x = collate(b, pad_id)
-        with torch.autocast("cpu", dtype=torch.bfloat16, enabled=bf16):
-            logits = model(input_ids=x["input_ids"], attention_mask=x["attention_mask"]).logits.float()
-        shift_logits, shift_labels = logits[:, :-1], x["labels"][:, 1:]
-        loss = torch.nn.functional.cross_entropy(
-            shift_logits.reshape(-1, shift_logits.size(-1)), shift_labels.reshape(-1),
-            ignore_index=-100, reduction="sum",
-        )
-        n = int((shift_labels != -100).sum())
+        loss, n = answer_loss_sum(model, collate(b, pad_id), bf16)
         total, tokens = total + float(loss), tokens + n
     model.train()
     return total / max(1, tokens)
 
+
+@torch.no_grad()
+def check_loss(model, x: dict, bf16: bool) -> dict:
+    """The model's own loss and answer_loss_sum on one batch; they must agree."""
+    model.eval()
+    with torch.autocast("cpu", dtype=torch.bfloat16, enabled=bf16):
+        reference = float(model(**x).loss)
+    loss, n = answer_loss_sum(model, x, bf16)
+    model.train()
+    ours = float(loss) / n
+    if abs(ours - reference) > 2e-3 * max(1.0, abs(reference)):
+        raise SystemExit(f"loss check failed: answer-only loss {ours:.6f} vs model loss {reference:.6f}")
+    return {"model_loss": round(reference, 6), "answer_only_loss": round(ours, 6)}
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -174,6 +195,8 @@ def main() -> None:
     plan = batches(train_enc, args.batch_size, args.seed)
     total_steps = math.ceil(len(plan) / args.grad_accum)
     warmup = max(1, int(0.03 * total_steps))
+    loss_check = check_loss(model, collate(plan[0], pad_id), args.bf16)
+    print(f"loss check on the first batch: {loss_check}", flush=True)
     val_before = mean_loss(model, val_enc, pad_id, args.batch_size, args.bf16)
     print(f"train examples {len(train_enc)} | steps {total_steps} | trainable {trainable:,} of {total_params:,} | "
           f"val loss before {val_before:.4f} | memory {memory_mb()}", flush=True)
@@ -185,8 +208,8 @@ def main() -> None:
     last_save = time.time()
     for i, b in enumerate(plan):
         x = collate(b, pad_id)
-        with torch.autocast("cpu", dtype=torch.bfloat16, enabled=args.bf16):
-            loss = model(**x).loss
+        loss_sum, n_tok = answer_loss_sum(model, x, args.bf16)
+        loss = loss_sum / max(1, n_tok)
         (loss / args.grad_accum).backward()
         running.append(float(loss))
         seen += len(b)
@@ -230,7 +253,7 @@ def main() -> None:
         "planned_steps": total_steps, "stopped_early": stopped_early, "batch_size": args.batch_size,
         "grad_accum": args.grad_accum, "lr": args.lr, "max_len": args.max_len, "bf16": args.bf16,
         "train_seconds": round(train_seconds, 1), "examples_per_second": round(seen / train_seconds, 3),
-        "val_loss_before": round(val_before, 4), "val_loss_after": round(val_after, 4),
+        "val_loss_before": round(val_before, 4), "val_loss_after": round(val_after, 4), "loss_check": loss_check,
         "cpu": cpu_name(), "threads": torch.get_num_threads(), "torch": torch.__version__,
         "transformers": transformers.__version__, "peft": peft.__version__, **memory_mb(), "log": log,
     }
