@@ -1,0 +1,5 @@
+# Training and generation (CPU). Install torch from the CPU index first:
+#   pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements-train.txt
+transformers==5.27.1
+peft==0.22.0

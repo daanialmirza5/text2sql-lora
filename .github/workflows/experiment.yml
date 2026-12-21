@@ -1,0 +1,187 @@
+name: Experiment
+
+# Full run: prepare data -> LoRA training (one CPU job) -> generation by every system,
+# split into shards that run in parallel -> execution-based scoring.
+# Smoke test: train_examples=64, train_minutes=5, test_limit=16.
+on:
+  workflow_dispatch:
+    inputs:
+      train_examples:
+        description: Training examples to read (a prefix of the shuffled training split)
+        default: "6000"
+      train_minutes:
+        description: Time budget for training; it stops and saves when reached
+        default: "300"
+      test_limit:
+        description: Score only the first N test examples (empty = all 1000)
+        default: ""
+      bf16:
+        description: bfloat16 autocast for training and generation
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+  HF_HUB_DISABLE_TELEMETRY: "1"
+  TORCH_INDEX: https://download.pytorch.org/whl/cpu
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Download the pinned dataset and split it by schema
+        run: python -m t2s.data --out data --cache .cache
+      - uses: actions/upload-artifact@v7
+        with:
+          name: data
+          path: data/
+
+  train:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install CPU PyTorch, transformers and peft
+        run: |
+          pip install torch==2.16.0 --index-url "$TORCH_INDEX"
+          pip install -r requirements-train.txt
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: hf-qwen3-0.6b-c1899de2
+      - uses: actions/download-artifact@v8
+        with:
+          name: data
+          path: data
+      - name: CPU
+        run: lscpu | grep -E "Model name|^CPU\(s\)|Flags" | cut -c1-300
+      - name: Train the LoRA adapter
+        run: >
+          python -m t2s.train --data data --out out/lora
+          --examples ${{ inputs.train_examples }} --max-minutes ${{ inputs.train_minutes }}
+          ${{ inputs.bf16 && '--bf16' || '' }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: adapter
+          path: out/lora/
+
+  generate-base:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        system:
+          - { name: base-0.6b, model: Qwen/Qwen3-0.6B, cache: hf-qwen3-0.6b-c1899de2 }
+          - { name: base-1.7b, model: Qwen/Qwen3-1.7B, cache: hf-qwen3-1.7b-70d244cc }
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install torch==2.16.0 --index-url "$TORCH_INDEX"
+          pip install -r requirements-train.txt
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: ${{ matrix.system.cache }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: data
+          path: data
+      - name: Generate
+        run: >
+          python -m t2s.generate --name ${{ matrix.system.name }} --model ${{ matrix.system.model }}
+          --shard ${{ matrix.shard }} --num-shards 4 --out preds
+          ${{ inputs.test_limit && format('--limit {0}', inputs.test_limit) || '' }}
+          ${{ inputs.bf16 && '--bf16' || '' }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preds-${{ matrix.system.name }}-${{ matrix.shard }}
+          path: preds/
+
+  generate-lora:
+    needs: [prepare, train]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install torch==2.16.0 --index-url "$TORCH_INDEX"
+          pip install -r requirements-train.txt
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: hf-qwen3-0.6b-c1899de2
+      - uses: actions/download-artifact@v8
+        with:
+          name: data
+          path: data
+      - uses: actions/download-artifact@v8
+        with:
+          name: adapter
+          path: out/lora
+      - name: Generate
+        run: >
+          python -m t2s.generate --name lora-0.6b --adapter out/lora
+          --shard ${{ matrix.shard }} --num-shards 4 --out preds
+          ${{ inputs.test_limit && format('--limit {0}', inputs.test_limit) || '' }}
+          ${{ inputs.bf16 && '--bf16' || '' }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preds-lora-0.6b-${{ matrix.shard }}
+          path: preds/
+
+  score:
+    needs: [generate-base, generate-lora]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        with:
+          name: data
+          path: data
+      - uses: actions/download-artifact@v8
+        with:
+          name: adapter
+          path: out/lora
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: preds-*
+          path: preds
+          merge-multiple: true
+      - name: Score by execution
+        run: >
+          python -m t2s.score --preds preds --systems base-0.6b lora-0.6b base-1.7b
+          --compare lora-0.6b:base-0.6b lora-0.6b:base-1.7b
+          --train-log out/lora/train_log.json --split data/split.json --out results
+          ${{ inputs.test_limit && format('--limit {0}', inputs.test_limit) || '' }}
+      - run: cat results/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: results
+          path: results/
