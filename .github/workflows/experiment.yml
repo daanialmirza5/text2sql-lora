@@ -83,11 +83,12 @@ jobs:
         run: lscpu | grep -E "Model name|^CPU\(s\)|Flags" | cut -c1-300
       - name: Train the LoRA adapter
         # Low priority, so the runner's own agent always gets CPU time; a capped
-        # number of malloc arenas keeps memory from creeping up over a long run.
+        # number of malloc arenas keeps memory from creeping up over a long run, and
+        # gradient checkpointing keeps float32 activations well inside the 16 GB runner.
         env:
           MALLOC_ARENA_MAX: "2"
         run: >
-          nice -n 10 python -m t2s.train --data data --out out/lora
+          nice -n 10 python -m t2s.train --data data --out out/lora --grad-checkpointing
           --examples ${{ inputs.train_examples }} --max-minutes ${{ inputs.train_minutes }}
           ${{ inputs.bf16 && '--bf16' || '' }}
       - uses: actions/upload-artifact@v7

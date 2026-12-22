@@ -182,6 +182,8 @@ def main() -> None:
     ap.add_argument("--rank", type=int, default=16)
     ap.add_argument("--max-len", type=int, default=384)
     ap.add_argument("--bf16", action="store_true", help="bfloat16 autocast (faster on CPUs with AVX-512 BF16/AMX)")
+    ap.add_argument("--grad-checkpointing", action="store_true",
+                    help="recompute activations in the backward pass instead of storing them (less memory, slower)")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     bf16_requested, args.bf16 = args.bf16, use_bf16(args.bf16)
@@ -202,6 +204,9 @@ def main() -> None:
 
     model = AutoModelForCausalLM.from_pretrained(MODEL, revision=REVISION, dtype=torch.float32)
     model.config.use_cache = False
+    if args.grad_checkpointing:
+        # In float32 a batch of long examples held 13.5 GB on a 16 GB runner after 20 steps.
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model = get_peft_model(
         model,
         LoraConfig(r=args.rank, lora_alpha=2 * args.rank, lora_dropout=0.05, target_modules=TARGET_MODULES,
@@ -271,7 +276,7 @@ def main() -> None:
         "examples_planned": len(train_enc), "examples_seen": seen, "optimizer_steps": step,
         "planned_steps": total_steps, "stopped_early": stopped_early, "batch_size": args.batch_size,
         "grad_accum": args.grad_accum, "lr": args.lr, "max_len": args.max_len, "bf16": args.bf16,
-        "bf16_requested": bf16_requested,
+        "bf16_requested": bf16_requested, "grad_checkpointing": args.grad_checkpointing,
         "train_seconds": round(train_seconds, 1), "examples_per_second": round(seen / train_seconds, 3),
         "val_loss_before": round(val_before, 4), "val_loss_after": round(val_after, 4), "loss_check": loss_check,
         "cpu": cpu_name(), "threads": torch.get_num_threads(), "torch": torch.__version__,
