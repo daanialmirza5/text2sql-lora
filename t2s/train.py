@@ -111,6 +111,24 @@ def cpu_name() -> str:
     return platform.processor() or platform.machine()
 
 
+def use_bf16(requested: bool) -> bool:
+    """bf16 only where the CPU does it in hardware (AVX-512 BF16 or AMX).
+
+    Elsewhere PyTorch emulates it: on an AMD EPYC 7763 runner a 5-hour bf16 run got
+    through 96 training examples, where float32 runs many times faster.
+    """
+    if not requested:
+        return False
+    try:
+        flags = next((line for line in Path("/proc/cpuinfo").read_text().splitlines() if line.startswith("flags")), "")
+    except OSError:
+        flags = ""
+    if {"avx512_bf16", "amx_bf16"} & set(flags.split()):
+        return True
+    print(f"--bf16 ignored: {cpu_name()} has no hardware bf16, using float32", flush=True)
+    return False
+
+
 def answer_loss_sum(model, x: dict, bf16: bool) -> tuple[torch.Tensor, int]:
     """Summed cross-entropy over the answer tokens, and how many there are.
 
@@ -166,6 +184,7 @@ def main() -> None:
     ap.add_argument("--bf16", action="store_true", help="bfloat16 autocast (faster on CPUs with AVX-512 BF16/AMX)")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
+    bf16_requested, args.bf16 = args.bf16, use_bf16(args.bf16)
 
     from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -252,6 +271,7 @@ def main() -> None:
         "examples_planned": len(train_enc), "examples_seen": seen, "optimizer_steps": step,
         "planned_steps": total_steps, "stopped_early": stopped_early, "batch_size": args.batch_size,
         "grad_accum": args.grad_accum, "lr": args.lr, "max_len": args.max_len, "bf16": args.bf16,
+        "bf16_requested": bf16_requested,
         "train_seconds": round(train_seconds, 1), "examples_per_second": round(seen / train_seconds, 3),
         "val_loss_before": round(val_before, 4), "val_loss_after": round(val_after, 4), "loss_check": loss_check,
         "cpu": cpu_name(), "threads": torch.get_num_threads(), "torch": torch.__version__,

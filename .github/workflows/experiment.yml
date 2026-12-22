@@ -18,9 +18,9 @@ on:
         description: Score only the first N test examples (empty = all 1000)
         default: ""
       bf16:
-        description: bfloat16 autocast for training and generation
+        description: bfloat16 for training and generation (ignored on CPUs without hardware bf16)
         type: boolean
-        default: true
+        default: false
       base_run:
         description: Run id whose data split and base-model predictions to reuse (empty = run them)
         default: ""

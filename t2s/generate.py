@@ -17,7 +17,7 @@ from pathlib import Path
 import torch
 
 from .prompt import extract_sql
-from .train import MODEL, REVISION, cpu_name, prompt_text, read_jsonl
+from .train import MODEL, REVISION, cpu_name, prompt_text, read_jsonl, use_bf16
 
 REVISIONS = {
     "Qwen/Qwen3-0.6B": REVISION,
@@ -39,6 +39,7 @@ def main() -> None:
     ap.add_argument("--max-new-tokens", type=int, default=160)
     ap.add_argument("--bf16", action="store_true")
     args = ap.parse_args()
+    args.bf16 = use_bf16(args.bf16)
 
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
