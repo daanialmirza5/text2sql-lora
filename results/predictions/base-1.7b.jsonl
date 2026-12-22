@@ -1,0 +1,1000 @@
+{"id": "test-00000", "sql": "SELECT total FROM table_name_68 WHERE club = 'darlington' AND league_goals = '13' AND league_cup_goals = '1'", "status": "wrong"}
+{"id": "test-00001", "sql": "SELECT location FROM table_name_26 WHERE opponent = 'Zaza Tkeshelashvili'", "status": "correct"}
+{"id": "test-00002", "sql": "SELECT location FROM table_name_26 WHERE opponent = 'fábio maldonado'", "status": "correct"}
+{"id": "test-00003", "sql": "SELECT COUNT(*) FROM table_name_82 WHERE previous_council = '54' AND staying_councillors > '36'", "status": "correct"}
+{"id": "test-00004", "sql": "SELECT winner FROM table_name_89 WHERE _number_of_weeks = 'under 13 weeks' AND third_place = 'robert kudelski'", "status": "correct"}
+{"id": "test-00005", "sql": "SELECT attendance FROM table_name_86 WHERE date = 'December 6'", "status": "correct"}
+{"id": "test-00006", "sql": "SELECT attendance FROM table_name_86 WHERE date = 'November 7, 1999'", "status": "correct"}
+{"id": "test-00007", "sql": "SELECT attendance FROM table_name_86 WHERE date = 'May 26'", "status": "correct"}
+{"id": "test-00008", "sql": "SELECT score FROM table_name_47 WHERE opponent = 'Wong Choong Hann' AND tournament = 'Dutch Open'", "status": "correct"}
+{"id": "test-00009", "sql": "SELECT date FROM table_name_61 WHERE opponent = 'Philadelphia Eagles'", "status": "correct"}
+{"id": "test-00010", "sql": "SELECT percentage_of_total_area FROM table_15555661_2 WHERE area__km²_ = '1782252'", "status": "correct"}
+{"id": "test-00011", "sql": "SELECT seat FROM table_11614581_3 WHERE name_in_russian = 'плоцкая губерния'", "status": "wrong"}
+{"id": "test-00012", "sql": "SELECT a.name, AVG(er.attendance) AS average_attendance FROM artist a JOIN exhibition_record er ON a.artist_id = er.exhibition_id GROUP BY a.name HAVING AVG(er.attendance) > 200", "status": "correct"}
+{"id": "test-00013", "sql": "SELECT qual_1 FROM table_name_13 WHERE name = 'jan heylen'", "status": "correct"}
+{"id": "test-00014", "sql": "SELECT hardness FROM table_name_45 WHERE liquid_at__°c_ = '243'", "status": "correct"}
+{"id": "test-00015", "sql": "SELECT COUNT(*) FROM table_name_98 WHERE time = '1:01.14.62' AND rider = 'michael russell'", "status": "correct"}
+{"id": "test-00016", "sql": "SELECT agg FROM table_name_98 WHERE team_2 = 'Hafia FC'", "status": "correct"}
+{"id": "test-00017", "sql": "SELECT team__number1 FROM table_17282875_3 WHERE team__number2 = 'San Lorenzo'", "status": "wrong"}
+{"id": "test-00018", "sql": "SELECT team__number1 FROM table_17282875_3 WHERE team__number2 = 'River Plate'", "status": "wrong"}
+{"id": "test-00019", "sql": "SELECT host_team FROM table_name_1 WHERE stadium = 'Texas stadium'", "status": "correct"}
+{"id": "test-00020", "sql": "SELECT MIN(_percentage_funded) FROM table_27155990_1 WHERE closing_date = '2012-05-18'", "status": "correct"}
+{"id": "test-00021", "sql": "SELECT home FROM table_name_94 WHERE visitor = 'California'", "status": "correct"}
+{"id": "test-00022", "sql": "SELECT position_in_1999 FROM table_name_71 WHERE venue = 'Central, Gomel'", "status": "correct"}
+{"id": "test-00023", "sql": "SELECT attendance FROM table_name_21 WHERE game_site = 'Cup Quarterfinals'", "status": "correct"}
+{"id": "test-00024", "sql": "SELECT COUNT(*) FROM table_name_21 WHERE attendance = 'Kingdome' AND game_site = 'Kingdome'", "status": "wrong"}
+{"id": "test-00025", "sql": "SELECT power_output_（kw） FROM table_name_38 WHERE total_production = '100'", "status": "correct"}
+{"id": "test-00026", "sql": "SELECT COUNT(*) FROM table_20396_1 WHERE poles = '78'", "status": "wrong"}
+{"id": "test-00027", "sql": "SELECT COUNT(*) FROM table_20396_1 WHERE points = '72'", "status": "correct"}
+{"id": "test-00028", "sql": "SELECT b.name FROM browser b JOIN accelerator_compatible_browser acb ON b.id = acb.browser_id JOIN web_client_accelerator wca ON acb.accelerator_id = wca.id WHERE wca.name = 'CProxy' AND acb.compatible_since_year > '1998'", "status": "correct"}
+{"id": "test-00029", "sql": "SELECT SUM(cultural_and_educational_panel) FROM table_name_23 WHERE labour_panel < 7 AND agricultural_panel < 1", "status": "correct"}
+{"id": "test-00030", "sql": "SELECT gdp__percentage_of_eu__2012_ FROM table_name_19 WHERE gdp_in_s_billion_of_usd__2012_ = '256.3'", "status": "correct"}
+{"id": "test-00031", "sql": "SELECT gold_coast FROM table_name_6 WHERE adelaide = 'yes' AND perth = 'yes' AND auckland = 'no'", "status": "correct"}
+{"id": "test-00032", "sql": "SELECT Pilot_name FROM pilot WHERE Team = 'Bradley' OR Team = 'Fordham'", "status": "correct"}
+{"id": "test-00033", "sql": "SELECT us_viewers__millions_ FROM table_13301516_1 WHERE original_air_date = 'November 13, 2007'", "status": "correct"}
+{"id": "test-00034", "sql": "SELECT part_3 FROM table_name_97 WHERE class = '7b'", "status": "correct"}
+{"id": "test-00035", "sql": "SELECT candidates FROM table_1342149_18 WHERE district = 'Louisiana 2'", "status": "correct"}
+{"id": "test-00036", "sql": "SELECT athlete FROM table_1231316_7 WHERE location = 'Mexico City'", "status": "correct"}
+{"id": "test-00037", "sql": "SELECT athlete FROM table_1231316_7 WHERE location = 'Edwardsville'", "status": "correct"}
+{"id": "test-00038", "sql": "SELECT goal_difference FROM table_name_82 WHERE drawn > 11 AND goals_against < 63 AND goals_for < 87 AND lost > 16", "status": "correct"}
+{"id": "test-00039", "sql": "SELECT COUNT(*) FROM table_21058836_1 WHERE opponents = 'Santa Clara'", "status": "wrong"}
+{"id": "test-00040", "sql": "SELECT ss_winning_car FROM table_27965906_2 WHERE circuit = 'road atlanta' AND b_winning_car = '35 quantum engineering #35 honda crx-si'", "status": "wrong"}
+{"id": "test-00041", "sql": "SELECT grid FROM table_name_26 WHERE time_retired = '+44.831'", "status": "wrong"}
+{"id": "test-00042", "sql": "SELECT high_rebounds FROM table_15780049_8 WHERE date = '2023-03-17'", "status": "wrong"}
+{"id": "test-00043", "sql": "SELECT COUNT(*) FROM table_26263954_1 WHERE english = 'mount fuji'", "status": "wrong"}
+{"id": "test-00044", "sql": "SELECT COUNT(*) FROM table_29521180_35 WHERE athlete = 'Federico Muller'", "status": "correct"}
+{"id": "test-00045", "sql": "SELECT location FROM table_1137707_2 WHERE fastest_lap = 'Thierry Boutsen'", "status": "correct"}
+{"id": "test-00046", "sql": "SELECT best_finish FROM table_10021158_3 WHERE scoring_rank = '117'", "status": "correct"}
+{"id": "test-00047", "sql": "SELECT transmission FROM table_11167610_1 WHERE turbo = 'yes'", "status": "wrong"}
+{"id": "test-00048", "sql": "SELECT venue FROM table_name_98 WHERE away_team = 'carlton'", "status": "correct"}
+{"id": "test-00049", "sql": "SELECT venue FROM table_name_98 WHERE away_team = 'south dragons'", "status": "correct"}
+{"id": "test-00050", "sql": "SELECT third FROM table_name_39 WHERE lead = 'Philippe Caux' AND season = '1993-94'", "status": "correct"}
+{"id": "test-00051", "sql": "SELECT extra FROM table_name_90 WHERE tournament = 'Commonwealth Games'", "status": "correct"}
+{"id": "test-00052", "sql": "SELECT genes FROM table_name_94 WHERE base_pairs = '4,895,836'", "status": "correct"}
+{"id": "test-00053", "sql": "SELECT chassis_code FROM table_name_63 WHERE model = '200d' AND power = 'ps' AND power LIKE '%4200%'", "status": "correct"}
+{"id": "test-00054", "sql": "SELECT date, game_site FROM table_name_99 WHERE week > '1' AND game_site = 'bye'", "status": "wrong"}
+{"id": "test-00055", "sql": "SELECT player FROM table_name_81 WHERE finish = 't16'", "status": "correct"}
+{"id": "test-00056", "sql": "SELECT total FROM table_name_33 WHERE slalom_points = '3.18'", "status": "correct"}
+{"id": "test-00057", "sql": "SELECT COUNT(*) FROM table_24224647_2 WHERE main_presenter = 'Sa Beining'", "status": "correct"}
+{"id": "test-00058", "sql": "SELECT year_premiered FROM table_24224647_2 WHERE main_presenter = 'Behzat Uighur'", "status": "correct"}
+{"id": "test-00059", "sql": "SELECT overall FROM table_23265433_2 WHERE offensive = 'mark steenhuis'", "status": "correct"}
+{"id": "test-00060", "sql": "SELECT COUNT(*) FROM table_20140132_1 WHERE position_in_2008 = '8'", "status": "wrong"}
+{"id": "test-00061", "sql": "SELECT deputy_prime_minister FROM table_name_8 WHERE term = '2004' AND left_office = 'yes'", "status": "wrong"}
+{"id": "test-00062", "sql": "SELECT school FROM table_16295365_2 WHERE conf_record = '12-6'", "status": "correct"}
+{"id": "test-00063", "sql": "SELECT SUM(sign) FROM table_name_98 WHERE bits_precision > '53' AND type = 'double extended (80-bit)' AND total_bits > '80'", "status": "correct"}
+{"id": "test-00064", "sql": "SELECT season FROM table_name_75 WHERE team = 'harrisburg lunatics'", "status": "correct"}
+{"id": "test-00065", "sql": "SELECT writer FROM table_26139405_1 WHERE episode__number = '26'", "status": "correct"}
+{"id": "test-00066", "sql": "SELECT season__number FROM table_29391888_1 WHERE production_code = '3.89'", "status": "correct"}
+{"id": "test-00067", "sql": "SELECT COUNT(*) FROM table_name_64 WHERE gold > 0 AND rank < 2", "status": "correct"}
+{"id": "test-00068", "sql": "SELECT MIN(grid) FROM table_name_70 WHERE time_retired = 'engine' AND qual < 138.75", "status": "correct"}
+{"id": "test-00069", "sql": "SELECT home__2nd_leg_ FROM table_name_84 WHERE home__2nd_leg_ IS NOT NULL", "status": "wrong"}
+{"id": "test-00070", "sql": "SELECT department FROM table_17118006_2 WHERE local_investment__us$_ = '626798'", "status": "wrong"}
+{"id": "test-00071", "sql": "SELECT commissioned FROM table_name_24 WHERE project = '636.3' AND status = 'ordered'", "status": "correct"}
+{"id": "test-00072", "sql": "SELECT pick__number FROM table_2897457_5 WHERE player = 'Marc Deschamps'", "status": "correct"}
+{"id": "test-00073", "sql": "SELECT rank FROM table_name_61 WHERE total > '30' AND bronze = '14'", "status": "wrong"}
+{"id": "test-00074", "sql": "SELECT gtype FROM Video_games WHERE gname = 'Call of Destiny'", "status": "correct"}
+{"id": "test-00075", "sql": "SELECT home FROM table_name_45 WHERE date = '2023-04-22'", "status": "wrong"}
+{"id": "test-00076", "sql": "SELECT AVG(pick) FROM table_name_19 WHERE player = 'paul maclean' AND draft < '1978'", "status": "correct"}
+{"id": "test-00077", "sql": "SELECT label FROM table_name_59 WHERE title = 'Shake Your Groove Thing' AND country_of_release = 'USA'", "status": "correct"}
+{"id": "test-00078", "sql": "SELECT driver___passenger FROM table_name_56 WHERE position < 8 AND third = '1' AND wins = '1'", "status": "correct"}
+{"id": "test-00079", "sql": "SELECT no_in_series FROM table_21164557_1 WHERE directed_by = 'John Behring'", "status": "wrong"}
+{"id": "test-00080", "sql": "SELECT iata FROM table_name_39 WHERE icao = 'eheh'", "status": "correct"}
+{"id": "test-00081", "sql": "SELECT MIN(total) FROM table_name_24 WHERE nation = 'swe' AND silver < 0", "status": "correct"}
+{"id": "test-00082", "sql": "SELECT MIN(number_of_dances) FROM table_name_83 WHERE place < '2' AND average < '27.5'", "status": "correct"}
+{"id": "test-00083", "sql": "SELECT competition FROM table_name_47 WHERE venue = 'Berlin, Germany'", "status": "correct"}
+{"id": "test-00084", "sql": "SELECT network FROM table_2170969_2 WHERE viewers_in_millions = '2.74'", "status": "correct"}
+{"id": "test-00085", "sql": "SELECT SUM(byes) FROM table_name_41 WHERE losses = '13' AND wins < '5'", "status": "wrong"}
+{"id": "test-00086", "sql": "SELECT original_air_date FROM table_2182654_6 WHERE no_in_season = '10'", "status": "correct"}
+{"id": "test-00087", "sql": "SELECT length FROM table_17918238_1 WHERE maximum_diameter = '450 mm'", "status": "correct"}
+{"id": "test-00088", "sql": "SELECT college FROM table_name_85 WHERE player = 'Gillis Wilson' AND round > '3'", "status": "correct"}
+{"id": "test-00089", "sql": "SELECT notes FROM table_name_74 WHERE competition = 'world championships' AND position = '2nd'", "status": "correct"}
+{"id": "test-00090", "sql": "SELECT director_s_ FROM table_name_48 WHERE date = '2/3/05' AND recipient = 'Sister Films'", "status": "correct"}
+{"id": "test-00091", "sql": "SELECT bike FROM table_name_18 WHERE grid < '9' AND time = '+7.764'", "status": "correct"}
+{"id": "test-00092", "sql": "SELECT winner FROM table_name_92 WHERE winner = 'San Pedro' LIMIT 1 OFFSET 1", "status": "wrong"}
+{"id": "test-00093", "sql": "SELECT MAX(total_goals) FROM table_10240125_2", "status": "correct"}
+{"id": "test-00094", "sql": "SELECT heat FROM table_name_51 WHERE nationality = 'Germany' AND rank < '9' AND time < '13.52' AND name = 'Mike Fenner'", "status": "wrong"}
+{"id": "test-00095", "sql": "SELECT year FROM table_name_43 WHERE theme = 'pig'", "status": "wrong"}
+{"id": "test-00096", "sql": "SELECT SUM(CASE WHEN losses > 11 AND wins < 4 THEN 1 ELSE 0 END) AS total_draws FROM table_name_7", "status": "wrong"}
+{"id": "test-00097", "sql": "SELECT MIN(year) FROM table_name_55 WHERE torque = '330n·m' AND year BETWEEN 2000 AND 2500", "status": "wrong"}
+{"id": "test-00098", "sql": "SELECT pick FROM table_name_21 WHERE overall > 308 AND position = 'rb'", "status": "wrong"}
+{"id": "test-00099", "sql": "SELECT opponent FROM table_name_19 WHERE tv_time = 'Bye'", "status": "correct"}
+{"id": "test-00100", "sql": "SELECT position FROM table_name_90 WHERE league_from = 'western hockey league' AND team_from = 'everett silvertips'", "status": "correct"}
+{"id": "test-00101", "sql": "SELECT _number_of_prefectural_votes FROM table_name_37 WHERE _percentage_of_prefectural_vote = '48.4%' AND _number_of_seats_won > 61", "status": "wrong"}
+{"id": "test-00102", "sql": "SELECT estimated_deaths FROM table_10335_1 WHERE operational = '17 march 1942 – end of june 1943'", "status": "correct"}
+{"id": "test-00103", "sql": "SELECT birth FROM table_name_22 WHERE ceased_to_be_duke_of_girona = '21 NOVEMBER 1582'", "status": "correct"}
+{"id": "test-00104", "sql": "SELECT COUNT(*) FROM table_name_83 WHERE laps > 10 AND time = '+34.121'", "status": "correct"}
+{"id": "test-00105", "sql": "SELECT original_air_date FROM table_19897294_16 WHERE family_families = 'Potter Family'", "status": "wrong"}
+{"id": "test-00106", "sql": "SELECT name FROM table_name_76 WHERE location = 'Anawan Street' AND ref_number > '8'", "status": "correct"}
+{"id": "test-00107", "sql": "SELECT title, film_id FROM film JOIN inventory ON film.film_id = inventory.film_id GROUP BY film_id ORDER BY COUNT(*) DESC LIMIT 1", "status": "pred_error"}
+{"id": "test-00108", "sql": "SELECT result FROM table_name_21 WHERE week = 'Vegas Verdicts'", "status": "correct"}
+{"id": "test-00109", "sql": "SELECT MIN(rank) FROM table_name_67 WHERE year > '1999' AND accolade = '100 greatest indie rock albums of all time'", "status": "wrong"}
+{"id": "test-00110", "sql": "SELECT placement FROM table_name_38 WHERE final = '23.92' ORDER BY placement LIMIT 1", "status": "wrong"}
+{"id": "test-00111", "sql": "SELECT places FROM table_name_14 WHERE name = 'adrian vasile' AND points < '127.74'", "status": "wrong"}
+{"id": "test-00112", "sql": "SELECT high_points FROM table_23248910_9 WHERE team = 'Pistons'", "status": "correct"}
+{"id": "test-00113", "sql": "SELECT date FROM table_17355408_4 WHERE team = 'chicago'", "status": "correct"}
+{"id": "test-00114", "sql": "SELECT gt_20_winning_team FROM table_27561503_2 WHERE sports_20_winning_team = 'trans ocean motors' AND circuit = 'castle rock'", "status": "wrong"}
+{"id": "test-00115", "sql": "SELECT winner FROM table_name_98 WHERE date = '13 July'", "status": "wrong"}
+{"id": "test-00116", "sql": "SELECT location FROM table_26476336_2 WHERE team_nickname = 'Red Raiders'", "status": "correct"}
+{"id": "test-00117", "sql": "SELECT pick__number FROM table_29626583_3 WHERE mls_team = 'Toronto FC' AND affiliation = 'LDU Quito'", "status": "wrong"}
+{"id": "test-00118", "sql": "SELECT player FROM table_name_42 WHERE to_par = '+3' AND score = '74-71-68=213'", "status": "correct"}
+{"id": "test-00119", "sql": "SELECT COUNT(*) FROM table_name_80 WHERE nation = 'Australia'", "status": "correct"}
+{"id": "test-00120", "sql": "SELECT date_order_placed FROM orders WHERE order_id = (SELECT order_id FROM shipments WHERE shipment_tracking_number = '3452')", "status": "wrong"}
+{"id": "test-00121", "sql": "SELECT final_date FROM table_name_75 WHERE housemates = '16'", "status": "correct"}
+{"id": "test-00122", "sql": "SELECT class_d_winner FROM table_24852622_1 WHERE round = '6'", "status": "correct"}
+{"id": "test-00123", "sql": "SELECT production_code FROM table_28195898_1 WHERE us_viewers__millions_ = '5.5'", "status": "correct"}
+{"id": "test-00124", "sql": "SELECT part_4 FROM table_name_6 WHERE part_1 LIKE '%*hlaupaną *stautaną%'", "status": "wrong"}
+{"id": "test-00125", "sql": "SELECT money_list_rank FROM table_29506171_2 WHERE top_10s = '0'", "status": "correct"}
+{"id": "test-00126", "sql": "SELECT laps FROM table_name_19 WHERE driver = 'Luigi Piotti' AND grid > 13 AND time_retired = 'retired' OR time_retired = ''", "status": "wrong"}
+{"id": "test-00127", "sql": "SELECT krypton FROM table_name_4 WHERE neon = '10'", "status": "correct"}
+{"id": "test-00128", "sql": "SELECT SUM(against) FROM table_name_76 WHERE _percentage_won > 100", "status": "correct"}
+{"id": "test-00129", "sql": "SELECT AVG(plaxo) FROM table_name_63 WHERE myspace > 64 AND bebo > 3 AND friendster = 4", "status": "correct"}
+{"id": "test-00130", "sql": "SELECT accounts.name, checking.balance, savings.balance FROM accounts JOIN checking ON accounts.custid = checking.custid JOIN savings ON accounts.custid = savings.custid", "status": "correct"}
+{"id": "test-00131", "sql": "SELECT a.name, c.balance, s.balance FROM accounts a JOIN checking c ON a.custid = c.custid JOIN savings s ON a.custid = s.custid ORDER BY (CAST(c.balance AS INTEGER) + CAST(s.balance AS INTEGER)) DESC", "status": "correct"}
+{"id": "test-00132", "sql": "SELECT MIN(heat) FROM table_name_40 WHERE time = '1:02.85' AND lane > 7", "status": "correct"}
+{"id": "test-00133", "sql": "SELECT season FROM table_name_90 WHERE margin = '195'", "status": "wrong"}
+{"id": "test-00134", "sql": "SELECT country FROM table_name_6 WHERE score = '73-73-65=211'", "status": "wrong"}
+{"id": "test-00135", "sql": "SELECT country FROM table_name_6 WHERE score = '69-71-72-69=281'", "status": "wrong"}
+{"id": "test-00136", "sql": "SELECT player FROM table_name_8 WHERE position = 'Center' AND player LIKE '%Utah%'", "status": "wrong"}
+{"id": "test-00137", "sql": "SELECT comprehension_of_danish FROM table_name_48 WHERE average < '6.85' AND comprehension_of_norwegian = '4.13'", "status": "correct"}
+{"id": "test-00138", "sql": "SELECT tournament FROM table_name_17 WHERE opponents_in_the_final = 'maria lindström maria strandlund'", "status": "correct"}
+{"id": "test-00139", "sql": "SELECT transfer_fee FROM table_name_4 WHERE ends = '30 June 2010' AND moving_from = 'Birmingham City'", "status": "correct"}
+{"id": "test-00140", "sql": "SELECT time FROM table_name_7 WHERE event = '200 m butterfly'", "status": "correct"}
+{"id": "test-00141", "sql": "SELECT name FROM user_profiles WHERE uid IN (SELECT uid FROM tweets GROUP BY uid HAVING COUNT(*) > 1)", "status": "wrong"}
+{"id": "test-00142", "sql": "SELECT name, COUNT(*) AS num_tweets FROM user_profiles JOIN tweets ON user_profiles.uid = tweets.uid GROUP BY name", "status": "wrong"}
+{"id": "test-00143", "sql": "SELECT name, COUNT(*) AS num_tweets FROM user_profiles JOIN tweets ON user_profiles.uid = tweets.uid GROUP BY name HAVING COUNT(*) > 1", "status": "wrong"}
+{"id": "test-00144", "sql": "SELECT college_junior_club_team FROM table_2781227_10 WHERE pick = '255'", "status": "correct"}
+{"id": "test-00145", "sql": "SELECT enrollment FROM table_27361255_1 WHERE team_nickname = 'Redhawks'", "status": "wrong"}
+{"id": "test-00146", "sql": "SELECT engine FROM table_name_45 WHERE chassis = 'Lola b02/00' AND rank = '1st'", "status": "correct"}
+{"id": "test-00147", "sql": "SELECT name FROM storm WHERE storm_id NOT IN (SELECT storm_id FROM affected_region)", "status": "correct"}
+{"id": "test-00148", "sql": "SELECT assets_2013__bil$_ FROM table_24307126_3 WHERE assets_2013__bil$_ = '11.2'", "status": "wrong"}
+{"id": "test-00149", "sql": "SELECT Location, Winning_Aircraft FROM MATCH", "status": "wrong"}
+{"id": "test-00150", "sql": "SELECT MIN(week) FROM table_name_75 WHERE opponent = 'Minnesota Vikings'", "status": "correct"}
+{"id": "test-00151", "sql": "SELECT surface FROM table_name_18 WHERE opponents = 'Thomas Oger Nicolas Tourte'", "status": "correct"}
+{"id": "test-00152", "sql": "SELECT youth_classification FROM table_25055040_22 WHERE sprint_classification = 'Mark Cavendish' AND most_courageous = 'Maarten Tjallingii'", "status": "correct"}
+{"id": "test-00153", "sql": "SELECT original_air_date FROM table_18427769_1 WHERE directed_by = 'Di Drew' AND original_air_date = 'A Whole Lot to Lose'", "status": "wrong"}
+{"id": "test-00154", "sql": "SELECT new_membership_total FROM table_27671835_3 WHERE members_lost > 1.0", "status": "wrong"}
+{"id": "test-00155", "sql": "SELECT tdp___w__ FROM table_name_3 WHERE codename = 'sb850'", "status": "wrong"}
+{"id": "test-00156", "sql": "SELECT match FROM table_name_66 WHERE competition = 'Group Stage' AND date = '2000-09-17'", "status": "correct"}
+{"id": "test-00157", "sql": "SELECT best FROM table_name_54 WHERE qual_1 = '1:01.043'", "status": "correct"}
+{"id": "test-00158", "sql": "SELECT date_joined FROM table_name_27 WHERE from__club_ = 'Santo André'", "status": "correct"}
+{"id": "test-00159", "sql": "SELECT catalogue FROM table_name_34 WHERE date = '2004-10-15'", "status": "wrong"}
+{"id": "test-00160", "sql": "SELECT ht_brewer FROM table_1320857_1 WHERE je_armstrong = 'a.j. wilson'", "status": "correct"}
+{"id": "test-00161", "sql": "SELECT ht_brewer FROM table_1320857_1 WHERE je_armstrong = 'c.p. greeks'", "status": "correct"}
+{"id": "test-00162", "sql": "SELECT COUNT(*) AS total_fin_pos FROM table_17304308_1 WHERE points = '12' AND fin_pos = 'accident'", "status": "wrong"}
+{"id": "test-00163", "sql": "SELECT COUNT(*) FROM table_28859177_2 WHERE series__number = '4'", "status": "correct"}
+{"id": "test-00164", "sql": "SELECT age_on_leaving FROM table_name_43 WHERE political_party = 'conservative' AND left_house = '2001'", "status": "correct"}
+{"id": "test-00165", "sql": "SELECT nfl_team FROM table_10650711_1 WHERE player = 'Tane Gash'", "status": "wrong"}
+{"id": "test-00166", "sql": "SELECT nfl_team FROM table_10650711_1 WHERE player = 'clifford charlton'", "status": "correct"}
+{"id": "test-00167", "sql": "SELECT Id FROM table_name_99 WHERE 2010 = '1r' AND 2009 = '1r'", "status": "correct"}
+{"id": "test-00168", "sql": "SELECT Id FROM table_name_99 WHERE Id = '1978' AND Id = '1976'", "status": "correct"}
+{"id": "test-00169", "sql": "SELECT Id FROM table_name_99 WHERE 2003 = 1r AND 2007 = 2r", "status": "pred_error"}
+{"id": "test-00170", "sql": "SELECT Id FROM table_name_99 WHERE Id = '2008'", "status": "wrong"}
+{"id": "test-00171", "sql": "SELECT Id FROM table_name_99 WHERE Id = '1986'", "status": "wrong"}
+{"id": "test-00172", "sql": "SELECT Id FROM table_name_99 WHERE Id = '2001'", "status": "wrong"}
+{"id": "test-00173", "sql": "SELECT Id FROM table_name_99 WHERE Id = '1997'", "status": "wrong"}
+{"id": "test-00174", "sql": "SELECT Id FROM table_name_99 ORDER BY Id LIMIT 3", "status": "wrong"}
+{"id": "test-00175", "sql": "SELECT name FROM table_name_48 WHERE source = 'World Bank' AND rank < '110' AND out_of < '199'", "status": "correct"}
+{"id": "test-00176", "sql": "SELECT song_title FROM table_name_7 WHERE length = '2:50'", "status": "correct"}
+{"id": "test-00177", "sql": "SELECT week FROM table_name_71 WHERE attendance = '39,923'", "status": "wrong"}
+{"id": "test-00178", "sql": "SELECT MAX(heat) FROM table_name_23 WHERE lane > '3' AND time = '2:09.12'", "status": "correct"}
+{"id": "test-00179", "sql": "SELECT Country FROM manager WHERE Age > 50 INTERSECT SELECT Country FROM manager WHERE Age < 46", "status": "correct"}
+{"id": "test-00180", "sql": "SELECT date FROM table_name_35 WHERE week = '17'", "status": "correct"}
+{"id": "test-00181", "sql": "SELECT location FROM table_1176371_1 WHERE name_of_ground = 'Ropery Lane' AND la_matches = '7'", "status": "correct"}
+{"id": "test-00182", "sql": "SELECT race_winner FROM table_15187794_1 WHERE circuit = 'Magny-Cours'", "status": "correct"}
+{"id": "test-00183", "sql": "SELECT COUNT(*) FROM table_name_15 WHERE location = 'New York' AND loser = 'New York Giants' AND year = 'MetLife Stadium'", "status": "wrong"}
+{"id": "test-00184", "sql": "SELECT emulated_class FROM table_1153898_1 WHERE comparisons LIKE '%usb re-enumeration%'", "status": "wrong"}
+{"id": "test-00185", "sql": "SELECT ryuji_hijikata FROM table_name_72 WHERE block_a = 'Ryuji Hijikata'", "status": "correct"}
+{"id": "test-00186", "sql": "SELECT COUNT(*) FROM table_14070062_4 WHERE won = '490'", "status": "wrong"}
+{"id": "test-00187", "sql": "SELECT competition FROM table_name_34 WHERE result = 'lost 1-2'", "status": "correct"}
+{"id": "test-00188", "sql": "SELECT club FROM table_27293285_2 WHERE bonus_points = '5'", "status": "correct"}
+{"id": "test-00189", "sql": "SELECT away_team, home_team, away_score FROM table_name_94 WHERE home_team = 'Carlton'", "status": "pred_error"}
+{"id": "test-00190", "sql": "SELECT score FROM table_name_94 WHERE away_team = 'Richmond'", "status": "pred_error"}
+{"id": "test-00191", "sql": "SELECT COUNT(*) FROM table_name_94 WHERE away_team = 'south melbourne'", "status": "wrong"}
+{"id": "test-00192", "sql": "SELECT away_team FROM table_name_94 WHERE home_team = 'Mauritus'", "status": "wrong"}
+{"id": "test-00193", "sql": "SELECT site FROM table_name_28 WHERE superintendent = 'John Barry'", "status": "correct"}
+{"id": "test-00194", "sql": "SELECT duration FROM table_name_47 WHERE province = 'zeeland'", "status": "correct"}
+{"id": "test-00195", "sql": "SELECT opponent_in_the_final FROM table_name_93 WHERE tournament = 'Taipei, Taiwan' AND date = '1994-11-14'", "status": "wrong"}
+{"id": "test-00196", "sql": "SELECT record FROM table_name_11 WHERE game = '34'", "status": "correct"}
+{"id": "test-00197", "sql": "SELECT pick__number FROM table_name_13 WHERE college = 'Cornell' ORDER BY pick__number LIMIT 1", "status": "correct"}
+{"id": "test-00198", "sql": "SELECT district, reserved_for___sc___st__none_ FROM table_name_45", "status": "wrong"}
+{"id": "test-00199", "sql": "SELECT SUM(d__max_) AS total_d_max FROM table_name_59 WHERE morse_taper_number < '3' AND c__max_ = '59.5'", "status": "wrong"}
+{"id": "test-00200", "sql": "SELECT COUNT(*) FROM table_name_24 WHERE conventional_plans = '7%'", "status": "wrong"}
+{"id": "test-00201", "sql": "SELECT country FROM table_name_49 WHERE skip = 'Andy Kapp'", "status": "correct"}
+{"id": "test-00202", "sql": "SELECT title FROM table_23255941_1 WHERE written_by = 'Mark Goffman'", "status": "correct"}
+{"id": "test-00203", "sql": "SELECT MAX(r_miles_) FROM table_15416002_1 WHERE saffir_simpson_category < '3.0'", "status": "wrong"}
+{"id": "test-00204", "sql": "SELECT COUNT(*) FROM table_name_25 WHERE player = 'Matt Murton'", "status": "wrong"}
+{"id": "test-00205", "sql": "SELECT city FROM table_name_97 WHERE capacity = '41,311'", "status": "correct"}
+{"id": "test-00206", "sql": "SELECT title FROM table_28582091_2 WHERE production_code = '2J5515'", "status": "correct"}
+{"id": "test-00207", "sql": "SELECT date_of_departure FROM table_name_41 WHERE replaced_by = 'Bojan Prašnikar'", "status": "correct"}
+{"id": "test-00208", "sql": "SELECT winner FROM table_18733814_2 WHERE general_classification = 'thomas löfkvist'", "status": "correct"}
+{"id": "test-00209", "sql": "SELECT geo_id FROM table_18600760_9 WHERE ansi_code = '1759243'", "status": "correct"}
+{"id": "test-00210", "sql": "SELECT horse FROM table_25429986_1 WHERE position = '6'", "status": "wrong"}
+{"id": "test-00211", "sql": "SELECT AVG(home_run) FROM table_name_55 WHERE game = '89'", "status": "correct"}
+{"id": "test-00212", "sql": "SELECT country FROM table_name_48 WHERE name = 'Kanu'", "status": "correct"}
+{"id": "test-00213", "sql": "SELECT reg_season FROM table_name_89 WHERE avg_attendance_† = '1242'", "status": "wrong"}
+{"id": "test-00214", "sql": "SELECT AVG(round__) FROM table_name_18 WHERE position = 'wide receiver' AND college = 'Clark University' AND pick__number > '166'", "status": "pred_error"}
+{"id": "test-00215", "sql": "SELECT finish FROM table_name_58 WHERE year_s__won = '1962 , 1967'", "status": "correct"}
+{"id": "test-00216", "sql": "SELECT pick__number FROM table_26077092_7 WHERE player = 'Andrew Quarless'", "status": "wrong"}
+{"id": "test-00217", "sql": "SELECT total FROM table_name_24 WHERE rank = '1' AND gold > 11 ORDER BY total DESC LIMIT 1", "status": "correct"}
+{"id": "test-00218", "sql": "SELECT driver FROM table_name_85 WHERE time = '+13.315'", "status": "correct"}
+{"id": "test-00219", "sql": "SELECT type FROM table_name_89 WHERE host_interface = 'pci saa7146 tmx320av7111'", "status": "correct"}
+{"id": "test-00220", "sql": "SELECT COUNT(*) FROM table_16527640_3 WHERE location = 'Goodenough Island Milne Bay'", "status": "wrong"}
+{"id": "test-00221", "sql": "SELECT AVG(top_10) FROM table_name_15 WHERE top_25 > '11' AND wins < '2'", "status": "correct"}
+{"id": "test-00222", "sql": "SELECT AVG(games) FROM table_name_75 WHERE rebounds < 17 AND team = 'olympiacos'", "status": "correct"}
+{"id": "test-00223", "sql": "SELECT location_attendance FROM table_23248940_9 WHERE game = '55'", "status": "correct"}
+{"id": "test-00224", "sql": "SELECT MIN(round) FROM table_name_94 WHERE position = 'tight end'", "status": "correct"}
+{"id": "test-00225", "sql": "SELECT release_date FROM table_name_92 WHERE director = 'tom palmer' AND production_num > 5956", "status": "correct"}
+{"id": "test-00226", "sql": "SELECT race FROM table_name_4 WHERE venue = 'Hungaroring' AND notes = 'World Championship Formula 1'", "status": "correct"}
+{"id": "test-00227", "sql": "SELECT AVG(attendance) FROM table_name_22 WHERE home = 'Chicago Bears'", "status": "correct"}
+{"id": "test-00228", "sql": "SELECT COUNT(*) FROM employees WHERE country = 'Canada'", "status": "correct"}
+{"id": "test-00229", "sql": "SELECT result FROM table_name_6 WHERE date = '2012-10-08'", "status": "wrong"}
+{"id": "test-00230", "sql": "SELECT score FROM table_name_13 WHERE venue = 'mcg' AND opponent = 'footscray'", "status": "correct"}
+{"id": "test-00231", "sql": "SELECT position FROM table_name_9 WHERE round = '3'", "status": "correct"}
+{"id": "test-00232", "sql": "SELECT finalist FROM table_name_7 WHERE tournament = 'Miami'", "status": "correct"}
+{"id": "test-00233", "sql": "SELECT COUNT(*) FROM table_18894744_6 WHERE record = '17-6'", "status": "correct"}
+{"id": "test-00234", "sql": "SELECT english_name FROM table_name_30 WHERE chinese_name = '蘇永康' AND year_signed > '1974'", "status": "correct"}
+{"id": "test-00235", "sql": "SELECT date FROM table_name_70 WHERE score = '3–1' AND record = '1–1–0'", "status": "correct"}
+{"id": "test-00236", "sql": "SELECT opponent FROM table_name_51 WHERE round = 'r5'", "status": "correct"}
+{"id": "test-00237", "sql": "SELECT season FROM table_name_81 WHERE opponent = 'queensland' AND wicket = '4'", "status": "correct"}
+{"id": "test-00238", "sql": "SELECT COUNT(*) FROM table_name_69 WHERE catalog_number = '80429 / bta80429'", "status": "correct"}
+{"id": "test-00239", "sql": "SELECT location_attendance, team FROM table_17323092_6 WHERE team = 'Orlando'", "status": "wrong"}
+{"id": "test-00240", "sql": "SELECT rank FROM table_name_90 WHERE floors < '62' AND name = 'Etihad Tower 5'", "status": "wrong"}
+{"id": "test-00241", "sql": "SELECT score FROM table_name_1 WHERE team_1 = 'Gor Mahia'", "status": "pred_error"}
+{"id": "test-00242", "sql": "SELECT month FROM table_name_73 WHERE sort_restore < '39' AND deaths = '2'", "status": "correct"}
+{"id": "test-00243", "sql": "SELECT round FROM table_name_4 WHERE method = 'decision'", "status": "wrong"}
+{"id": "test-00244", "sql": "SELECT away FROM table_name_61 WHERE result = '1-5 aet'", "status": "correct"}
+{"id": "test-00245", "sql": "SELECT population_in_1000__1931_ FROM table_name_14 WHERE car_plates__since_1937_ BETWEEN '1937' AND '1938'", "status": "wrong"}
+{"id": "test-00246", "sql": "SELECT clubs_involved FROM table_name_88 WHERE clubs_remaining = '2'", "status": "wrong"}
+{"id": "test-00247", "sql": "SELECT total FROM table_name_2 WHERE nation = 'Bulgaria' AND bronze > 13", "status": "wrong"}
+{"id": "test-00248", "sql": "SELECT score FROM table_name_57 WHERE date = 'October 20' AND home = 'NY Islanders'", "status": "correct"}
+{"id": "test-00249", "sql": "SELECT date FROM table_name_14 WHERE fastest_lap = 'Jody Scheckter' AND race = 'French Grand Prix'", "status": "correct"}
+{"id": "test-00250", "sql": "SELECT gross_tonnage FROM table_11662133_1 WHERE ended_service = '1866'", "status": "correct"}
+{"id": "test-00251", "sql": "SELECT w_l FROM table_23563375_11 WHERE result IN ('2–6', '5–7', '7–6 (11–9)', '1–6')", "status": "wrong"}
+{"id": "test-00252", "sql": "SELECT constructor FROM table_name_26 WHERE fastest_lap = 'Juan Manuel Fangio' AND winning_driver = 'Giuseppe Farina'", "status": "correct"}
+{"id": "test-00253", "sql": "SELECT network FROM table_1601792_4 WHERE television_station = 'tv1'", "status": "correct"}
+{"id": "test-00254", "sql": "SELECT incumbent FROM table_name_73 WHERE republican = 'dan mansell'", "status": "correct"}
+{"id": "test-00255", "sql": "SELECT date FROM table_name_11 WHERE surface = 'hard' AND tournament = 'Brighton, United Kingdom'", "status": "wrong"}
+{"id": "test-00256", "sql": "SELECT MIN(season) FROM table_2223177_3", "status": "correct"}
+{"id": "test-00257", "sql": "SELECT team_nickname FROM table_28211213_2 WHERE affiliation = 'private/ nonsectarian'", "status": "correct"}
+{"id": "test-00258", "sql": "SELECT record FROM table_29556461_8 WHERE team = 'dayton'", "status": "correct"}
+{"id": "test-00259", "sql": "SELECT COUNT(*) FROM table_13606924_1 WHERE county = 'rooks county, kansas' AND total = 'total'", "status": "wrong"}
+{"id": "test-00260", "sql": "SELECT rank FROM table_name_89 WHERE year = '1955'", "status": "correct"}
+{"id": "test-00261", "sql": "SELECT Maker FROM CAR_MAKERS WHERE Id IN ( SELECT id FROM CARS_DATA WHERE year = '1970' )", "status": "wrong"}
+{"id": "test-00262", "sql": "SELECT COUNT(*) FROM table_name_59 WHERE bronze = '4' AND silver > 6", "status": "correct"}
+{"id": "test-00263", "sql": "SELECT notes FROM table_name_82 WHERE call_sign = 'CBUE-FM'", "status": "correct"}
+{"id": "test-00264", "sql": "SELECT name, Assets_billion FROM Companies ORDER BY name ASC", "status": "correct"}
+{"id": "test-00265", "sql": "SELECT SUM(CASE WHEN tries < '1' AND goals > '0' THEN points ELSE 0 END) AS total_points FROM table_name_60", "status": "wrong"}
+{"id": "test-00266", "sql": "SELECT main_span_feet FROM table_name_64 WHERE name = 'Qincaobei Bridge'", "status": "correct"}
+{"id": "test-00267", "sql": "SELECT school FROM table_name_37 WHERE location = 'peru'", "status": "correct"}
+{"id": "test-00268", "sql": "SELECT school FROM table_name_37 WHERE location = 'Valparaiso'", "status": "correct"}
+{"id": "test-00269", "sql": "SELECT school FROM table_name_37 WHERE location = 'Michigan City'", "status": "correct"}
+{"id": "test-00270", "sql": "SELECT close_ranged_weapons FROM table_27704991_1 WHERE armor IN ('bronze cuirass', 'linothorax')", "status": "wrong"}
+{"id": "test-00271", "sql": "SELECT earnings_per_share__¢_ FROM table_18077713_1 WHERE net_profit__us_$m_ = '16.2'", "status": "correct"}
+{"id": "test-00272", "sql": "SELECT Fname, Lname FROM Student WHERE Sex = 'F' AND Age > '18' AND Major != '600'", "status": "correct"}
+{"id": "test-00273", "sql": "SELECT COUNT(*) FROM table_name_49 WHERE rank < 6 AND certification = '2x platinum' AND peak_position = '2'", "status": "correct"}
+{"id": "test-00274", "sql": "SELECT womens_singles FROM table_14904221_1 WHERE year = '2001'", "status": "correct"}
+{"id": "test-00275", "sql": "SELECT COUNT(*) AS number_of_service_dates FROM table_23958917_1 WHERE owner_s___2009_ = 'Petersburg' AND in_service_dates IS NOT NULL", "status": "wrong"}
+{"id": "test-00276", "sql": "SELECT population_under_1_year_old_censo_2007_hab_ FROM table_name_91 WHERE population_censo_2007_hab_ = '112.054*'", "status": "correct"}
+{"id": "test-00277", "sql": "SELECT country FROM table_name_98 WHERE format = 'MC' AND label = 'ATCO Records Label'", "status": "wrong"}
+{"id": "test-00278", "sql": "SELECT customer_first_name, customer_last_name, phone_number FROM Customers WHERE customer_id IN ( SELECT customer_id FROM Accounts )", "status": "wrong"}
+{"id": "test-00279", "sql": "SELECT organization_name FROM organizations WHERE organization_name LIKE '%Party%'", "status": "correct"}
+{"id": "test-00280", "sql": "SELECT qual_1 FROM table_name_25 WHERE name = 'alex tagliani'", "status": "correct"}
+{"id": "test-00281", "sql": "SELECT MAX(laps) FROM table_name_58 WHERE time_retired = '+6.643' AND grid < 2", "status": "correct"}
+{"id": "test-00282", "sql": "SELECT remixed_by FROM table_name_47 WHERE version = 'Strings for Soul''s Mix'", "status": "correct"}
+{"id": "test-00283", "sql": "SELECT result FROM table_name_5 WHERE round = 'second'", "status": "wrong"}
+{"id": "test-00284", "sql": "SELECT total FROM table_name_89 WHERE silver = '1' AND gold = '0'", "status": "wrong"}
+{"id": "test-00285", "sql": "SELECT home_team FROM table_name_48 WHERE result = '124-109'", "status": "correct"}
+{"id": "test-00286", "sql": "SELECT minister FROM table_name_82 WHERE party = 'labor' AND governments = '26'", "status": "correct"}
+{"id": "test-00287", "sql": "SELECT position FROM table_name_92 WHERE birthdate = '1980-08-17'", "status": "wrong"}
+{"id": "test-00288", "sql": "SELECT league FROM table_name_87 WHERE school = 'Reed School'", "status": "wrong"}
+{"id": "test-00289", "sql": "SELECT MAX(wins) FROM table_name_77 WHERE losses < '4' AND ties > '0'", "status": "correct"}
+{"id": "test-00290", "sql": "SELECT time FROM table_name_68 WHERE event = 'Legacy Fighting Championship 12'", "status": "correct"}
+{"id": "test-00291", "sql": "SELECT co_contestant__yaar_vs_pyaar_ FROM table_name_90 WHERE main_contestant = 'Vishal Singh'", "status": "correct"}
+{"id": "test-00292", "sql": "SELECT last_match FROM table_name_26 WHERE date_of_vacancy = 'round 2' AND outgoing_manager = 'Ney Franco'", "status": "correct"}
+{"id": "test-00293", "sql": "SELECT notes FROM table_name_3 WHERE silver = 'Jarkko Huovila'", "status": "correct"}
+{"id": "test-00294", "sql": "SELECT licence_award_date FROM table_name_67 WHERE region = 'South Wales' AND region = 'Severn Estuary' AND on_air_date = '2001-07'", "status": "wrong"}
+{"id": "test-00295", "sql": "SELECT number_of_households FROM table_name_43 WHERE median_household_income = '$44,718'", "status": "wrong"}
+{"id": "test-00296", "sql": "SELECT type FROM table_name_63 WHERE transfer_fee = 'free' AND name = 'kapetanos'", "status": "correct"}
+{"id": "test-00297", "sql": "SELECT date FROM table_name_48 WHERE novick = '26%'", "status": "correct"}
+{"id": "test-00298", "sql": "SELECT week FROM table_name_33 WHERE date = '2004-12-19'", "status": "wrong"}
+{"id": "test-00299", "sql": "SELECT format FROM table_name_28 WHERE country = 'united kingdom' AND date = '20 october 2008'", "status": "correct"}
+{"id": "test-00300", "sql": "SELECT date FROM table_name_92 WHERE winning_driver = 'Ayrton Senna' AND location = 'Imola'", "status": "correct"}
+{"id": "test-00301", "sql": "SELECT a_score FROM table_name_61 WHERE b_score = '9.15' AND total = '16.05' ORDER BY a_score ASC LIMIT 1", "status": "wrong"}
+{"id": "test-00302", "sql": "SELECT nickname FROM table_16432543_1 WHERE established = '1773'", "status": "correct"}
+{"id": "test-00303", "sql": "SELECT MAX(played) FROM table_name_47 WHERE goals_conceded = '21' AND draw > '3'", "status": "correct"}
+{"id": "test-00304", "sql": "SELECT years FROM table_name_36 WHERE goals > '2' AND games > '11'", "status": "wrong"}
+{"id": "test-00305", "sql": "SELECT circuit FROM table_name_92 WHERE race = 'British Grand Prix'", "status": "correct"}
+{"id": "test-00306", "sql": "SELECT COUNT(*) FROM table_24837750_1 WHERE installed_capacity__mw_ = '189'", "status": "correct"}
+{"id": "test-00307", "sql": "SELECT AVG(ties) FROM table_name_41 WHERE team = 'Ottawa Hockey Club' AND goals_against < 56 AND goals_for > 47", "status": "correct"}
+{"id": "test-00308", "sql": "SELECT place__posición_ FROM table_name_41 WHERE points__pts_ > '24' AND played__pj_ > '14' ORDER BY place__posición_ DESC LIMIT 1", "status": "correct"}
+{"id": "test-00309", "sql": "SELECT reason_for_change FROM table_2147588_3 WHERE date_of_successors_formal_installation = '1865-03-09'", "status": "wrong"}
+{"id": "test-00310", "sql": "SELECT reason_for_change FROM table_2147588_3 WHERE date_of_successors_formal_installation = '1865-03-15'", "status": "wrong"}
+{"id": "test-00311", "sql": "SELECT MIN(silver) FROM table_name_7 WHERE nation = 'Vietnam'", "status": "correct"}
+{"id": "test-00312", "sql": "SELECT ra___j2000__ FROM table_name_22 WHERE apparent_magnitude = '11.7' AND dec___j2000__ = '07′06″'", "status": "wrong"}
+{"id": "test-00313", "sql": "SELECT title FROM item WHERE i_id IN ( SELECT i_id FROM review GROUP BY i_id HAVING AVG(rating) < (SELECT AVG(rating) FROM review) )", "status": "wrong"}
+{"id": "test-00314", "sql": "SELECT event FROM table_name_59 WHERE date = '18 December 2009'", "status": "correct"}
+{"id": "test-00315", "sql": "SELECT site FROM table_name_94 WHERE opponent = 'Iowa'", "status": "correct"}
+{"id": "test-00316", "sql": "SELECT record FROM table_name_70 WHERE record = 'Jimmy Smith' AND opponent = 'Smith'", "status": "wrong"}
+{"id": "test-00317", "sql": "SELECT surface FROM table_name_13 WHERE opponents = 'louise field nathalie herreman'", "status": "correct"}
+{"id": "test-00318", "sql": "SELECT t.name FROM train t JOIN route r ON t.id = r.train_id GROUP BY t.name ORDER BY COUNT(DISTINCT r.train_id) DESC LIMIT 1", "status": "wrong"}
+{"id": "test-00319", "sql": "SELECT date FROM table_name_5 WHERE opponent_in_the_final = 'ignasi villacampa'", "status": "correct"}
+{"id": "test-00320", "sql": "SELECT platform FROM table_name_38 WHERE actual_version = '0.147'", "status": "correct"}
+{"id": "test-00321", "sql": "SELECT AVG(total) FROM table_name_54 WHERE nation = 'thailand' AND gold < 17", "status": "correct"}
+{"id": "test-00322", "sql": "SELECT heir FROM table_26460435_5 WHERE monarch = 'Wareru'", "status": "correct"}
+{"id": "test-00323", "sql": "SELECT SUM(score) FROM table_name_51 WHERE player = 'Adam Scott' AND country = 'Australia' AND to_par = 'e'", "status": "correct"}
+{"id": "test-00324", "sql": "SELECT year FROM table_name_3 WHERE film = 'Rango'", "status": "wrong"}
+{"id": "test-00325", "sql": "SELECT location FROM table_name_26 WHERE county = '79 Tippecanoe' AND school = 'Lafayette T. Jefferson School'", "status": "wrong"}
+{"id": "test-00326", "sql": "SELECT player FROM table_name_47 WHERE hometown = 'flower mound, tx'", "status": "correct"}
+{"id": "test-00327", "sql": "SELECT average FROM table_name_49 WHERE place = '6th' AND total = '165'", "status": "correct"}
+{"id": "test-00328", "sql": "SELECT book_title, author_or_editor FROM book_club WHERE YEAR > 1989", "status": "correct"}
+{"id": "test-00329", "sql": "SELECT opponent FROM table_name_92 WHERE score = '2-1'", "status": "correct"}
+{"id": "test-00330", "sql": "SELECT opponent FROM table_name_92 WHERE score = 'postponed (rain) not rescheduled'", "status": "correct"}
+{"id": "test-00331", "sql": "SELECT league FROM table_15475116_1 WHERE school = 'Delaware Military Academy'", "status": "correct"}
+{"id": "test-00332", "sql": "SELECT us_viewers__in_millions_ FROM table_23958944_6", "status": "wrong"}
+{"id": "test-00333", "sql": "SELECT * FROM table_name_83 WHERE round = 'Rich' AND h___a = 'A' AND opponents = 'Sheffield United'", "status": "wrong"}
+{"id": "test-00334", "sql": "SELECT name FROM table_16799784_4 WHERE longitude = '202.9e'", "status": "correct"}
+{"id": "test-00335", "sql": "SELECT points FROM table_name_7 WHERE team = 'Rothmans Honda' AND year = '1992'", "status": "wrong"}
+{"id": "test-00336", "sql": "SELECT playoffs FROM table_1908049_1 WHERE league IN ('Semifinals')", "status": "wrong"}
+{"id": "test-00337", "sql": "SELECT incumbent FROM table_1341423_43 WHERE district = 'Texas 22'", "status": "correct"}
+{"id": "test-00338", "sql": "SELECT coach FROM table_name_25 WHERE home_ground = 'Club Cove'", "status": "correct"}
+{"id": "test-00339", "sql": "SELECT gdp_adjusted__$_billions_ FROM table_1610496_3 WHERE gdp_nominal__$_billions_ = '8.43'", "status": "correct"}
+{"id": "test-00340", "sql": "SELECT tournament FROM table_name_83 WHERE tournament LIKE '1990 0 / 4'", "status": "wrong"}
+{"id": "test-00341", "sql": "SELECT tournament FROM table_name_83 WHERE YEAR = 2009 AND categorization = '2R' AND YEAR = 2010 AND categorization = 'SF'", "status": "pred_error"}
+{"id": "test-00342", "sql": "SELECT tournament FROM table_name_83 WHERE tournament = 'Wimbledon' AND YEAR = 2012 AND Q3 = '2008'", "status": "pred_error"}
+{"id": "test-00343", "sql": "SELECT championship FROM table_1729366_2 WHERE opponents_in_the_final = 'nathalie dechy andy ram'", "status": "correct"}
+{"id": "test-00344", "sql": "SELECT title FROM table_name_64 WHERE left_office = '982' AND entered_office = '949'", "status": "correct"}
+{"id": "test-00345", "sql": "SELECT candidates FROM table_1342370_41 WHERE district = 'Tennessee 9'", "status": "correct"}
+{"id": "test-00346", "sql": "SELECT class FROM table_14966667_19 WHERE name = 'Braxton Kelley'", "status": "wrong"}
+{"id": "test-00347", "sql": "SELECT COUNT(DISTINCT affiliation) FROM university", "status": "correct"}
+{"id": "test-00348", "sql": "SELECT report, pole_position FROM table_name_68 WHERE winning_team = 'Penske Racing' AND report = 'Rick Mears'", "status": "wrong"}
+{"id": "test-00349", "sql": "SELECT designated_home FROM table_name_53 WHERE date = 'October 23' AND year > '2007' AND television = 'Fox'", "status": "correct"}
+{"id": "test-00350", "sql": "SELECT verb FROM table_name_34 ORDER BY verb LIMIT 2", "status": "wrong"}
+{"id": "test-00351", "sql": "SELECT Name FROM singer WHERE Singer_ID NOT IN (SELECT Singer_ID FROM song)", "status": "correct"}
+{"id": "test-00352", "sql": "SELECT goals FROM table_name_39 WHERE latest_cap = '2011-09-05'", "status": "wrong"}
+{"id": "test-00353", "sql": "SELECT record FROM table_name_7 WHERE score = '135–134'", "status": "correct"}
+{"id": "test-00354", "sql": "SELECT order__number FROM table_12310814_1 WHERE original_artist = 'Rickie Lee Jones'", "status": "correct"}
+{"id": "test-00355", "sql": "SELECT SUM(fl_cup_goals) AS total_fl_cup_goals FROM table_name_28 WHERE division = 'Division One' AND other_apps > 3 AND fa_cup_goals > 0", "status": "wrong"}
+{"id": "test-00356", "sql": "SELECT COUNT(*) FROM ship WHERE disposition_of_ship = 'Captured'", "status": "correct"}
+{"id": "test-00357", "sql": "SELECT MAX(wkts) FROM table_name_21 WHERE player = 'james hopes' AND runs > '26' AND ovrs < '26'", "status": "wrong"}
+{"id": "test-00358", "sql": "SELECT record FROM table_name_22 WHERE method = 'TKO (punches and elbows)'", "status": "correct"}
+{"id": "test-00359", "sql": "SELECT COUNT(*) FROM table_21676617_1 WHERE country_of_owner = 'Utah Bulwark'", "status": "wrong"}
+{"id": "test-00360", "sql": "SELECT kentucky FROM table_18461045_1 WHERE michigan = 'Grosse Pointe Farms-City LL Grosse Pointe Farms'", "status": "correct"}
+{"id": "test-00361", "sql": "SELECT network FROM table_name_74 WHERE host = 'Ken Squier' AND viewers = '13.9 million'", "status": "correct"}
+{"id": "test-00362", "sql": "SELECT COUNT(*) FROM table_168482_1 WHERE election = '1983'", "status": "correct"}
+{"id": "test-00363", "sql": "SELECT MAX(stumpings) FROM table_27771406_1", "status": "correct"}
+{"id": "test-00364", "sql": "SELECT Lieutenant_Governor, Comptroller FROM party WHERE Party = 'Democratic Party'", "status": "wrong"}
+{"id": "test-00365", "sql": "SELECT first_broadcast FROM table_29141354_5 WHERE andrew_and_jacks_guest = 'jessica ennis'", "status": "correct"}
+{"id": "test-00366", "sql": "SELECT COUNT(*) FROM table_1555308_1 WHERE prothrombin_time = 'increased' AND platelet_count = 'decreased or unaffected'", "status": "wrong"}
+{"id": "test-00367", "sql": "SELECT third_place FROM table_name_75 WHERE runner_up = 'Anders Järryd'", "status": "correct"}
+{"id": "test-00368", "sql": "SELECT AVG(rank) FROM table_name_82 WHERE country = 'Hungary'", "status": "correct"}
+{"id": "test-00369", "sql": "SELECT lost FROM table_name_67 WHERE against > 19 AND drawn < 1", "status": "wrong"}
+{"id": "test-00370", "sql": "SELECT lost FROM table_17366952_1 WHERE goal_average_1 = '1.21'", "status": "correct"}
+{"id": "test-00371", "sql": "SELECT sanskrit_word FROM table_180802_3 WHERE color = 'red'", "status": "correct"}
+{"id": "test-00372", "sql": "SELECT YEAR FROM table_1341930_10 ORDER BY YEAR DESC LIMIT 1", "status": "pred_error"}
+{"id": "test-00373", "sql": "SELECT team_1 FROM table_name_36 WHERE team_2 = 'Hafia FC'", "status": "correct"}
+{"id": "test-00374", "sql": "SELECT team_1 FROM table_name_36 WHERE team_2 = 'Iskra Odintsovo'", "status": "correct"}
+{"id": "test-00375", "sql": "SELECT place FROM table_name_10 WHERE goals_scored > 26 AND goals_conceded < 18 AND draw = '6'", "status": "wrong"}
+{"id": "test-00376", "sql": "SELECT defending_forces FROM table_name_77 WHERE name = 'Danna'", "status": "correct"}
+{"id": "test-00377", "sql": "SELECT COUNT(*) FROM table_name_75 WHERE name = 'Shlomi Avrahami'", "status": "correct"}
+{"id": "test-00378", "sql": "SELECT capacity FROM table_name_95 WHERE stadium = 'tsentral stadium (batumi)'", "status": "wrong"}
+{"id": "test-00379", "sql": "SELECT name FROM table_24143253_1 WHERE deceased_spouse = 'louis malle'", "status": "correct"}
+{"id": "test-00380", "sql": "SELECT pole_position FROM table_14638077_2 WHERE rnd = '16'", "status": "correct"}
+{"id": "test-00381", "sql": "SELECT score FROM table_name_29 WHERE date > '7' AND game = '82'", "status": "correct"}
+{"id": "test-00382", "sql": "SELECT water_park FROM table_name_72 WHERE rank = '20'", "status": "correct"}
+{"id": "test-00383", "sql": "SELECT year FROM table_22654139_3 WHERE reporters LIKE '%Lesley Visser% AND %Robin Roberts%'", "status": "wrong"}
+{"id": "test-00384", "sql": "SELECT place FROM table_name_52 WHERE player = 'Miller Barber'", "status": "correct"}
+{"id": "test-00385", "sql": "SELECT place FROM table_name_52 WHERE player = 'Steve Pate'", "status": "correct"}
+{"id": "test-00386", "sql": "SELECT place FROM table_name_52 WHERE player = 'John Merrick'", "status": "correct"}
+{"id": "test-00387", "sql": "SELECT pole_position FROM table_name_10 WHERE circuit = 'rockingham' AND fastest_lap = 'adam christodoulou'", "status": "correct"}
+{"id": "test-00388", "sql": "SELECT outgoing_manager FROM table_name_92 WHERE replaced_by = 'Tony Mowbray'", "status": "correct"}
+{"id": "test-00389", "sql": "SELECT round FROM table_name_1 WHERE pick__number < '19' AND position = 'Defensive Tackle'", "status": "wrong"}
+{"id": "test-00390", "sql": "SELECT opponent FROM table_name_61 WHERE zone = 'Europe/Africa group i'", "status": "correct"}
+{"id": "test-00391", "sql": "SELECT college FROM table_name_19 WHERE player = 'Tony Leiker' AND round = '7'", "status": "wrong"}
+{"id": "test-00392", "sql": "SELECT AVG(length) FROM table_name_53 WHERE song_title = 'Ma Ke Jaisi'", "status": "wrong"}
+{"id": "test-00393", "sql": "SELECT 14 - 6 FROM table_1817852_1", "status": "wrong"}
+{"id": "test-00394", "sql": "SELECT score FROM table_11214772_2 WHERE semi_finalist__number1 = 'Miami'", "status": "correct"}
+{"id": "test-00395", "sql": "SELECT away_team FROM table_name_60 WHERE venue = 'Victoria Park'", "status": "correct"}
+{"id": "test-00396", "sql": "SELECT away_team FROM table_name_60 WHERE venue = 'EMCG'", "status": "correct"}
+{"id": "test-00397", "sql": "SELECT gold FROM table_name_8 WHERE nation = 'total' AND gold < 24 ORDER BY gold DESC LIMIT 1", "status": "wrong"}
+{"id": "test-00398", "sql": "SELECT highest_rank FROM table_name_53 WHERE name = 'Takatōriki'", "status": "correct"}
+{"id": "test-00399", "sql": "SELECT location FROM table_name_29 WHERE date = 'sun. oct. 1'", "status": "correct"}
+{"id": "test-00400", "sql": "SELECT location FROM table_name_29 WHERE date = '2023-10-16'", "status": "wrong"}
+{"id": "test-00401", "sql": "SELECT score FROM table_name_74 WHERE date = 'June 17'", "status": "correct"}
+{"id": "test-00402", "sql": "SELECT ave__no FROM table_name_28 WHERE name = 'livigno alps'", "status": "wrong"}
+{"id": "test-00403", "sql": "SELECT position FROM table_name_48 WHERE competition = 'European Championships' AND year < '2008'", "status": "correct"}
+{"id": "test-00404", "sql": "SELECT gold FROM table_name_54 WHERE bronze = 0 AND silver > 1 AND gold > 0", "status": "wrong"}
+{"id": "test-00405", "sql": "SELECT MAX(week) FROM table_name_51 WHERE opponent = 'carolina panthers'", "status": "correct"}
+{"id": "test-00406", "sql": "SELECT DName FROM DEPARTMENT WHERE Division = 'AS' OR Division = 'EN' AND Building = 'NEB'", "status": "wrong"}
+{"id": "test-00407", "sql": "SELECT song_choice FROM table_21501511_1 WHERE week__number = 'top 13'", "status": "correct"}
+{"id": "test-00408", "sql": "SELECT year FROM table_28232443_1 WHERE artist = 'Kid Creole and the Coconuts' AND song = 'I Too Have Seen The Woods'", "status": "pred_error"}
+{"id": "test-00409", "sql": "SELECT score FROM table_name_82 WHERE tie_no = '30'", "status": "correct"}
+{"id": "test-00410", "sql": "SELECT district FROM table_2668416_7 WHERE party = 'federalist' AND candidates = 'william craik (f) 51.0% benjamin edwards 49.0%'", "status": "correct"}
+{"id": "test-00411", "sql": "SELECT nationality FROM table_21721351_18 WHERE player = 'Brian Wilks'", "status": "correct"}
+{"id": "test-00412", "sql": "SELECT candidates FROM table_1342315_42 WHERE incumbent = 'Wright Patman'", "status": "correct"}
+{"id": "test-00413", "sql": "SELECT game FROM table_name_96 WHERE record = '16-4-3' ORDER BY game LIMIT 1", "status": "wrong"}
+{"id": "test-00414", "sql": "SELECT nationality FROM table_name_98 WHERE round = '9'", "status": "correct"}
+{"id": "test-00415", "sql": "SELECT home_team FROM table_name_48 WHERE away_team = 'Richmond'", "status": "correct"}
+{"id": "test-00416", "sql": "SELECT man_of_the_match FROM table_name_73 WHERE result = 'lost 2-5'", "status": "correct"}
+{"id": "test-00417", "sql": "SELECT coaster_name FROM table_name_40 WHERE year_opened = '1978' AND track = 'wooden'", "status": "correct"}
+{"id": "test-00418", "sql": "SELECT MAX(overall) FROM table_name_15 WHERE pick < 42 AND name = 'Chris Horton'", "status": "correct"}
+{"id": "test-00419", "sql": "SELECT week FROM table_name_43 WHERE result = 'l 12–7' ORDER BY week DESC LIMIT 1", "status": "wrong"}
+{"id": "test-00420", "sql": "SELECT place FROM table_name_87 WHERE player = 'Fredrik Jacobson'", "status": "correct"}
+{"id": "test-00421", "sql": "SELECT peak_position FROM table_name_48 WHERE album = 'one of the boys' ORDER BY peak_position DESC LIMIT 1", "status": "wrong"}
+{"id": "test-00422", "sql": "SELECT leading_lady FROM table_name_96 WHERE title = 'The Lonely Trail'", "status": "correct"}
+{"id": "test-00423", "sql": "SELECT constellation FROM table_name_61 WHERE right_ascension___j2000__ = '09h51m54.0s'", "status": "correct"}
+{"id": "test-00424", "sql": "SELECT original_airdate FROM table_27208814_1 WHERE writer = 'Robin Mukherjee' AND director = 'Margy Kinmonth'", "status": "correct"}
+{"id": "test-00425", "sql": "SELECT prize_money FROM table_name_60 WHERE round = 'second'", "status": "wrong"}
+{"id": "test-00426", "sql": "SELECT MIN(drawn) FROM table_28201906_1", "status": "correct"}
+{"id": "test-00427", "sql": "SELECT COUNT(*) FROM table_name_26 WHERE date = '21 Junio 2008' AND goal = 'goal'", "status": "wrong"}
+{"id": "test-00428", "sql": "SELECT record FROM table_23286112_6 WHERE high_rebounds = (SELECT MAX(high_rebounds) FROM table_23286112_6)", "status": "correct"}
+{"id": "test-00429", "sql": "SELECT goals FROM table_name_5 WHERE score = '26-28'", "status": "correct"}
+{"id": "test-00430", "sql": "SELECT name, city FROM airports WHERE apid IN ( SELECT dst_apid FROM routes GROUP BY dst_apid ORDER BY COUNT(*) DESC LIMIT 1 )", "status": "wrong"}
+{"id": "test-00431", "sql": "SELECT year_s__retired FROM table_name_5 WHERE quantity_made = '25'", "status": "correct"}
+{"id": "test-00432", "sql": "SELECT original_air_date FROM table_11589522_3 WHERE written_by = 'iain morris & damon beesley'", "status": "correct"}
+{"id": "test-00433", "sql": "SELECT lyrics__l____music__m_ FROM table_name_76 WHERE place = '23'", "status": "correct"}
+{"id": "test-00434", "sql": "SELECT game_site FROM table_name_97 WHERE opponent = 'San Diego Chargers'", "status": "correct"}
+{"id": "test-00435", "sql": "SELECT countries_sampled FROM table_19948664_1 WHERE index__year_ = '2008'", "status": "wrong"}
+{"id": "test-00436", "sql": "SELECT COUNT(*) FROM table_name_55 WHERE killed = 'Personal Staff Units'", "status": "wrong"}
+{"id": "test-00437", "sql": "SELECT team_name FROM table_name_23 WHERE season = '1988' AND losses > '15'", "status": "correct"}
+{"id": "test-00438", "sql": "SELECT player FROM table_name_42 WHERE height = '6-3'", "status": "correct"}
+{"id": "test-00439", "sql": "SELECT AVG(races) FROM table_name_61 WHERE points = '9' AND poles < 0", "status": "correct"}
+{"id": "test-00440", "sql": "SELECT position FROM table_11734041_11 WHERE years_for_rockets = '2006'", "status": "correct"}
+{"id": "test-00441", "sql": "SELECT name FROM table_name_45 WHERE team = 'st. paul a.c.' AND birthdate = '3 august 1890'", "status": "correct"}
+{"id": "test-00442", "sql": "SELECT year FROM table_name_10 WHERE kentucky = 'jeff van note'", "status": "wrong"}
+{"id": "test-00443", "sql": "SELECT party FROM table_1805191_34 WHERE first_elected = '1998'", "status": "correct"}
+{"id": "test-00444", "sql": "SELECT type FROM table_256286_8 WHERE _percentage_yes = '32.47%'", "status": "correct"}
+{"id": "test-00445", "sql": "SELECT team, races FROM table_name_67 WHERE season > '2008' AND podiums < 2 AND flaps > 0 ORDER BY races ASC LIMIT 1", "status": "pred_error"}
+{"id": "test-00446", "sql": "SELECT COUNT(*) FROM table_18328569_1 WHERE clubs_remaining = '4' AND winners_from_previous_round = '4'", "status": "wrong"}
+{"id": "test-00447", "sql": "SELECT COUNT(*) FROM addresses WHERE country = 'USA'", "status": "correct"}
+{"id": "test-00448", "sql": "SELECT male_rep FROM table_22410780_1 WHERE artistic_director = 'Caroline Rhoads'", "status": "correct"}
+{"id": "test-00449", "sql": "SELECT conductor FROM table_24521345_1 WHERE record_label = 'Multisonic'", "status": "correct"}
+{"id": "test-00450", "sql": "SELECT total FROM table_name_57 WHERE set_2 = '25-19' AND date = 'Jun 17'", "status": "correct"}
+{"id": "test-00451", "sql": "SELECT 2VF FROM table_name_75 WHERE verb = 'dhoa'", "status": "pred_error"}
+{"id": "test-00452", "sql": "SELECT MAX(fall_09) FROM table_15055594_6 WHERE fall_06 = '3821'", "status": "correct"}
+{"id": "test-00453", "sql": "SELECT status FROM table_name_15 WHERE eliminated = 'anton dela paz'", "status": "correct"}
+{"id": "test-00454", "sql": "SELECT round FROM table_name_79 WHERE nominees LIKE '%telstra dome and shaun burgoyne%'", "status": "wrong"}
+{"id": "test-00455", "sql": "SELECT SUM(points) AS total_points FROM table_name_39 WHERE goals_scored < 20", "status": "wrong"}
+{"id": "test-00456", "sql": "SELECT MIN(wins) FROM table_name_58 WHERE south_west_dfl = 'Cavendish' AND byes < 0", "status": "correct"}
+{"id": "test-00457", "sql": "SELECT result FROM table_1342370_41 WHERE incumbent = 'Finis J. Garrett'", "status": "correct"}
+{"id": "test-00458", "sql": "SELECT national_titles FROM table_14115168_4 WHERE school = 'Concordia University'", "status": "wrong"}
+{"id": "test-00459", "sql": "SELECT constructor FROM table_name_91 WHERE driver = 'Niki Lauda' AND chassis = 'mp4/1c'", "status": "correct"}
+{"id": "test-00460", "sql": "SELECT name FROM table_name_20 WHERE year = '1865'", "status": "pred_error"}
+{"id": "test-00461", "sql": "SELECT * FROM table_name_20 WHERE year = '1990'", "status": "wrong"}
+{"id": "test-00462", "sql": "SELECT type FROM table_name_18 WHERE in_service = 'Yes' AND vessel = 'Kobben class' AND CAST(in_service AS INTEGER) > 2", "status": "wrong"}
+{"id": "test-00463", "sql": "SELECT result FROM table_name_79 WHERE attendance = '20,627'", "status": "correct"}
+{"id": "test-00464", "sql": "SELECT director FROM table_name_80 WHERE role = 'melissa'", "status": "correct"}
+{"id": "test-00465", "sql": "SELECT depth FROM table_name_35 WHERE time__utc_ = '19:48'", "status": "correct"}
+{"id": "test-00466", "sql": "SELECT district FROM table_1346118_5 WHERE candidates = 'john i. nolan (r) 87% thomas f. feeley (s) 13%'", "status": "correct"}
+{"id": "test-00467", "sql": "SELECT SUM(time) AS total_time FROM table_name_79 WHERE name = 'south broad'", "status": "pred_error"}
+{"id": "test-00468", "sql": "SELECT problem_log_id, log_entry_description FROM problem_log", "status": "correct"}
+{"id": "test-00469", "sql": "SELECT District_name, City_Population FROM district WHERE City_Population BETWEEN 200000 AND 2000000", "status": "correct"}
+{"id": "test-00470", "sql": "SELECT COUNT(*) FROM table_name_81 WHERE other_deaths = '242' AND israeli_and_or_foreigner_wounded = '242'", "status": "wrong"}
+{"id": "test-00471", "sql": "SELECT player FROM table_name_68 WHERE place = 't8' AND score = '75-71=146'", "status": "wrong"}
+{"id": "test-00472", "sql": "SELECT opponent FROM table_name_64 WHERE year > '2009' AND score IN ('7–5', '6–7 (6–8)', '6–1')", "status": "wrong"}
+{"id": "test-00473", "sql": "SELECT attendance FROM table_name_97 WHERE tie_no = '5'", "status": "correct"}
+{"id": "test-00474", "sql": "SELECT score FROM table_name_37 WHERE away_team = 'North Melbourne'", "status": "pred_error"}
+{"id": "test-00475", "sql": "SELECT score FROM table_name_37 WHERE away_team = 'Essendon'", "status": "pred_error"}
+{"id": "test-00476", "sql": "SELECT opponent FROM table_name_42 WHERE october > '20' AND score = '2–2'", "status": "correct"}
+{"id": "test-00477", "sql": "SELECT championship FROM table_name_8 WHERE runner_s__up = 'Louise Suggs' AND margin = '3 strokes'", "status": "correct"}
+{"id": "test-00478", "sql": "SELECT player FROM table_name_21 WHERE balls = '50'", "status": "correct"}
+{"id": "test-00479", "sql": "SELECT COUNT(*) FROM table_name_34 WHERE bronze = 'Uganda' AND gold < 2 AND total < 2", "status": "correct"}
+{"id": "test-00480", "sql": "SELECT date FROM table_name_48 WHERE award = '£6,600'", "status": "correct"}
+{"id": "test-00481", "sql": "SELECT score FROM table_name_75 WHERE opponent = 'tigers' AND record = '78-64'", "status": "correct"}
+{"id": "test-00482", "sql": "SELECT score FROM table_name_75 WHERE opponent = '@ rockies' AND record = '33-35'", "status": "correct"}
+{"id": "test-00483", "sql": "SELECT score FROM table_name_75 WHERE record = '24–52' AND opponent = 'Royals'", "status": "correct"}
+{"id": "test-00484", "sql": "SELECT runner_up FROM table_name_14 WHERE winner = 'michael bonallack' AND score = '4' AND score = '3'", "status": "correct"}
+{"id": "test-00485", "sql": "SELECT away_team FROM table_name_9 WHERE venue = 'Corio Oval'", "status": "correct"}
+{"id": "test-00486", "sql": "SELECT senator FROM table_name_82 WHERE party = 'republican' AND home_town = 'houston' AND district = '7'", "status": "correct"}
+{"id": "test-00487", "sql": "SELECT byes FROM table_name_85 WHERE wins = '7' AND against > 1412", "status": "wrong"}
+{"id": "test-00488", "sql": "SELECT venue FROM table_name_51 WHERE home_team = 'Cairns Taipans'", "status": "correct"}
+{"id": "test-00489", "sql": "SELECT time_retired FROM table_name_30 WHERE driver = 'ronnie peterson' AND laps < '75' AND grid < '15'", "status": "correct"}
+{"id": "test-00490", "sql": "SELECT original_airdate FROM table_name_19 WHERE directed_by = 'Erik Wiese' ORDER BY season__number DESC LIMIT 1", "status": "wrong"}
+{"id": "test-00491", "sql": "SELECT points FROM table_name_25 WHERE standing_broad_jump__cm_ >= 207 AND standing_broad_jump__cm_ <= 215", "status": "wrong"}
+{"id": "test-00492", "sql": "SELECT championship FROM table_name_7 WHERE championship = 'The Open Championship (4)'", "status": "wrong"}
+{"id": "test-00493", "sql": "SELECT year FROM table_name_19 WHERE album___song = 'the best worst-case scenario' ORDER BY year DESC LIMIT 1", "status": "wrong"}
+{"id": "test-00494", "sql": "SELECT result FROM table_14966537_1 WHERE date = '1970-10-04'", "status": "wrong"}
+{"id": "test-00495", "sql": "SELECT first_uk_tour_cast FROM table_name_54 WHERE character = 'Sister Mary Robert'", "status": "correct"}
+{"id": "test-00496", "sql": "SELECT notes FROM table_name_70 WHERE gold = 'Thierry Gueorgiou' AND year < '2008' AND bronze = 'Valentin Novikov'", "status": "correct"}
+{"id": "test-00497", "sql": "SELECT candidates FROM table_1342292_4 WHERE incumbent = 'william j. driver'", "status": "correct"}
+{"id": "test-00498", "sql": "SELECT constructor FROM table_1140105_6 WHERE date = '26 march'", "status": "correct"}
+{"id": "test-00499", "sql": "SELECT date FROM table_name_40 WHERE game_site = 'Lincoln Financial Field'", "status": "correct"}
+{"id": "test-00500", "sql": "SELECT date FROM table_15869204_4 WHERE location_attendance = 'Continental Airlines Arena 13,755'", "status": "correct"}
+{"id": "test-00501", "sql": "SELECT transfer_fee FROM table_name_83 WHERE name = 'Crainey' AND transfer_window = 'summer' AND country = 'SCO'", "status": "correct"}
+{"id": "test-00502", "sql": "SELECT league FROM table_2511876_1 WHERE year = '2003'", "status": "correct"}
+{"id": "test-00503", "sql": "SELECT COUNT(*) FROM table_name_6 WHERE country = 'France'", "status": "wrong"}
+{"id": "test-00504", "sql": "SELECT seats FROM table_name_26 WHERE year > '1993' AND _percentage_votes = '38.72'", "status": "correct"}
+{"id": "test-00505", "sql": "SELECT batting_1st FROM table_name_20 WHERE game = '8'", "status": "correct"}
+{"id": "test-00506", "sql": "SELECT AVG(cuts_made) FROM table_name_59 WHERE events < 4 AND wins > 0", "status": "correct"}
+{"id": "test-00507", "sql": "SELECT points_classification FROM table_name_55 WHERE winner IN ('lech piasecki', 'stephen roche', 'carrera jeans-vagabond')", "status": "wrong"}
+{"id": "test-00508", "sql": "SELECT color FROM table_name_54 WHERE scientific_name = 'Chamaeleo Calyptratus'", "status": "correct"}
+{"id": "test-00509", "sql": "SELECT directed___undirected FROM table_name_83 WHERE basis = 'mfinder'", "status": "wrong"}
+{"id": "test-00510", "sql": "SELECT prod_code FROM table_23937219_3 WHERE series__number = '31'", "status": "wrong"}
+{"id": "test-00511", "sql": "SELECT listed FROM table_name_6 WHERE proposed = '03/31/1989' AND county = 'rockingham county'", "status": "wrong"}
+{"id": "test-00512", "sql": "SELECT MAX(against) FROM table_name_18 WHERE lost > 0 AND played < 6", "status": "correct"}
+{"id": "test-00513", "sql": "SELECT championship FROM table_name_99 WHERE nation = 'USA' AND year > '1994' AND result = '5th place'", "status": "correct"}
+{"id": "test-00514", "sql": "SELECT Payment_ID, Date_Payment_Made, Amount_Payment FROM Payments WHERE Payment_Method_Code = 'Visa'", "status": "correct"}
+{"id": "test-00515", "sql": "SELECT college FROM table_20861261_4 WHERE player = 'Terrance Taylor'", "status": "correct"}
+{"id": "test-00516", "sql": "SELECT MIN(draws) FROM table_name_66 WHERE losses > '0' AND against < '1728' AND ballarat_fl = 'melton' AND byes < '2'", "status": "correct"}
+{"id": "test-00517", "sql": "SELECT diameter__km_ FROM table_name_66 WHERE diameter__mi_ = '8mi' AND gill = 'e'", "status": "correct"}
+{"id": "test-00518", "sql": "SELECT calling_at FROM table_18365784_3 WHERE departure = '18.16'", "status": "correct"}
+{"id": "test-00519", "sql": "SELECT venue FROM table_name_78 WHERE result = '88–87'", "status": "correct"}
+{"id": "test-00520", "sql": "SELECT school FROM table_name_65 WHERE height = '6-4'", "status": "correct"}
+{"id": "test-00521", "sql": "SELECT source FROM table_name_89 WHERE name = 'Cresswell'", "status": "correct"}
+{"id": "test-00522", "sql": "SELECT prominence__m_ FROM table_name_21 WHERE col__m_ = '350'", "status": "wrong"}
+{"id": "test-00523", "sql": "SELECT AVG(year) FROM table_name_19 WHERE issue_price__proof_ = '49.95' AND artist = 'W.H.J. Blakemore'", "status": "wrong"}
+{"id": "test-00524", "sql": "SELECT filename_extension FROM table_name_26 WHERE interactivity_support = 'yes' AND open_standard = 'no' AND word_wrap_support = 'yes'", "status": "correct"}
+{"id": "test-00525", "sql": "SELECT COUNT(*) FROM table_name_78 WHERE name = 'charley sanders' AND round > 22", "status": "wrong"}
+{"id": "test-00526", "sql": "SELECT first_name, last_name FROM employees WHERE salary > (SELECT salary FROM employees WHERE employee_id = '163')", "status": "correct"}
+{"id": "test-00527", "sql": "SELECT horizontal_0_a FROM table_25519358_1 WHERE number = '10'", "status": "wrong"}
+{"id": "test-00528", "sql": "SELECT tournament FROM table_name_65 WHERE score_in_the_final = '6--3, 6--2'", "status": "wrong"}
+{"id": "test-00529", "sql": "SELECT network FROM table_name_3 WHERE play_by_play = 'Jack Edwards' AND year = '2000'", "status": "correct"}
+{"id": "test-00530", "sql": "SELECT date FROM table_name_36 WHERE location_attendance = 'Madison Square Garden' AND team = 'Seattle' AND game < '6'", "status": "correct"}
+{"id": "test-00531", "sql": "SELECT circuit FROM table_25531112_2 WHERE event = 'Clipsal 500'", "status": "correct"}
+{"id": "test-00532", "sql": "SELECT COUNT(*) FROM table_name_90 WHERE position = 'Forward/Center' AND player = 'Othella Harrington' AND number < 32", "status": "correct"}
+{"id": "test-00533", "sql": "SELECT tournament FROM table_name_50 WHERE date = '5 October 2004'", "status": "correct"}
+{"id": "test-00534", "sql": "SELECT teams FROM table_name_41 WHERE season = '2006-07'", "status": "correct"}
+{"id": "test-00535", "sql": "SELECT record FROM table_14984078_1 WHERE game_site = 'Cleveland Municipal Stadium'", "status": "correct"}
+{"id": "test-00536", "sql": "SELECT name_of_mill FROM table_name_73 WHERE built = '1802'", "status": "correct"}
+{"id": "test-00537", "sql": "SELECT date__opening_ FROM table_name_47 WHERE opening_film = 'Another Myanmar, Mae Sot'", "status": "correct"}
+{"id": "test-00538", "sql": "SELECT time FROM table_name_43 WHERE heat > '4' AND nationality = 'Australia'", "status": "correct"}
+{"id": "test-00539", "sql": "SELECT constructor FROM table_name_49 WHERE grid > '19' AND time_retired != ''", "status": "wrong"}
+{"id": "test-00540", "sql": "SELECT college_junior_club_team__league_ FROM table_name_62 WHERE player = 'Ondrej Roman' AND position = 'left wing'", "status": "correct"}
+{"id": "test-00541", "sql": "SELECT time FROM table_name_15 WHERE show_name = 'mornings with neil mitchell'", "status": "correct"}
+{"id": "test-00542", "sql": "SELECT result FROM table_name_57 WHERE nominee_s_ = 'janine sherman'", "status": "correct"}
+{"id": "test-00543", "sql": "SELECT AVG(points_for_higher) AS average_points_for_highers FROM table_name_25 WHERE points_for_ordinary = '0' AND grade = 'Ng' AND points_for_foundation < 0", "status": "correct"}
+{"id": "test-00544", "sql": "SELECT tyre FROM table_name_81 WHERE circuit = 'Kyalami'", "status": "correct"}
+{"id": "test-00545", "sql": "SELECT version FROM table_name_85 WHERE code = 'u+1034a' AND year > '2001' ORDER BY version LIMIT 1", "status": "wrong"}
+{"id": "test-00546", "sql": "SELECT albums.title FROM albums JOIN artists ON albums.artist_id = artists.id WHERE artists.name = 'Aerosmith'", "status": "correct"}
+{"id": "test-00547", "sql": "SELECT albums.title FROM albums JOIN artists ON albums.artist_id = artists.id WHERE artists.name LIKE '%Led'", "status": "wrong"}
+{"id": "test-00548", "sql": "SELECT third_runner_up FROM table_name_80 WHERE year = '1969'", "status": "correct"}
+{"id": "test-00549", "sql": "SELECT position, pick FROM table_name_27 WHERE school_club_team = 'UCLA' AND pick < '92'", "status": "correct"}
+{"id": "test-00550", "sql": "SELECT leading_scorer FROM table_name_30 WHERE date = 'February 26'", "status": "correct"}
+{"id": "test-00551", "sql": "SELECT title FROM table_22170495_7 WHERE original_airing = '2010-04-19'", "status": "wrong"}
+{"id": "test-00552", "sql": "SELECT player FROM table_name_94 WHERE score > 67", "status": "correct"}
+{"id": "test-00553", "sql": "SELECT COUNT(*) FROM table_10979230_4 WHERE romaji_title = 'mi-chemin' AND japanese_title = 'mi-chemin'", "status": "wrong"}
+{"id": "test-00554", "sql": "SELECT directed_by FROM table_21312845_1 WHERE production_code > 4301103.585233785 AND written_by = 'Curtis Kheel'", "status": "correct"}
+{"id": "test-00555", "sql": "SELECT mintage FROM table_name_98 WHERE issue_price = '102.95' AND year < '2008' AND artist = 'Royal Canadian Mint Engravers'", "status": "wrong"}
+{"id": "test-00556", "sql": "SELECT writer FROM table_14778650_1 WHERE length = '4:29'", "status": "correct"}
+{"id": "test-00557", "sql": "SELECT COUNT(*) FROM table_name_68 WHERE top_25 > '0' AND top_5 > '1'", "status": "correct"}
+{"id": "test-00558", "sql": "SELECT engine_configuration FROM table_name_80 WHERE engine_name = '1.2 MPI'", "status": "correct"}
+{"id": "test-00559", "sql": "SELECT laps FROM table_name_89 WHERE rider = 'Ilario Dionisi' ORDER BY laps DESC LIMIT 1", "status": "correct"}
+{"id": "test-00560", "sql": "SELECT start FROM table_name_33 WHERE team = 'Andretti Green Racing' AND finish > '3' AND year < '2007'", "status": "wrong"}
+{"id": "test-00561", "sql": "SELECT COUNT(*) FROM table_1973729_1 WHERE joined = 'Nor'easters';", "status": "pred_error"}
+{"id": "test-00562", "sql": "SELECT year FROM table_name_63 WHERE film_name = 'Rang Barse'", "status": "wrong"}
+{"id": "test-00563", "sql": "SELECT director_s_ FROM table_name_92 WHERE film = 'alt i alt'", "status": "correct"}
+{"id": "test-00564", "sql": "SELECT district FROM table_1341568_44 WHERE incumbent = 'Larry Combest'", "status": "correct"}
+{"id": "test-00565", "sql": "SELECT bedType, AVG(basePrice) AS averageBasePrice FROM Rooms GROUP BY bedType", "status": "correct"}
+{"id": "test-00566", "sql": "SELECT player FROM table_name_21 WHERE school_club_team = 'New Mexico' AND position = 'WR'", "status": "correct"}
+{"id": "test-00567", "sql": "SELECT current_club FROM table_name_51 WHERE apps > 368 AND debut_year < '1994'", "status": "correct"}
+{"id": "test-00568", "sql": "SELECT company FROM table_20174050_24 WHERE author = 'day, martin martin day'", "status": "correct"}
+{"id": "test-00569", "sql": "SELECT neon FROM table_name_89 WHERE argon = '4.203'", "status": "correct"}
+{"id": "test-00570", "sql": "SELECT SUM(number_of_seasons_in_top_division) FROM table_name_48 WHERE position_in_2012_13 = '009 9th' AND number_of_seasons_in_pre_mer_league < 3", "status": "pred_error"}
+{"id": "test-00571", "sql": "SELECT timeslot FROM table_23392257_4 WHERE viewers__millions_ = '0.673'", "status": "correct"}
+{"id": "test-00572", "sql": "SELECT MIN(passengers) FROM table_name_75 WHERE airport = 'Dallas/Fort Worth International (DFW)'", "status": "correct"}
+{"id": "test-00573", "sql": "SELECT high_rebounds FROM table_name_74 WHERE opponent = 'New York' ORDER BY high_rebounds DESC LIMIT 1", "status": "wrong"}
+{"id": "test-00574", "sql": "SELECT status_of_match FROM table_name_70 WHERE fixture = 'Scotland v Northern Ireland'", "status": "correct"}
+{"id": "test-00575", "sql": "SELECT final FROM table_name_44 WHERE athlete = 'Mohammad Reza Samadi'", "status": "correct"}
+{"id": "test-00576", "sql": "SELECT COUNT(*) FROM table_name_3 WHERE males = 'Russian' AND language = 'Russian'", "status": "wrong"}
+{"id": "test-00577", "sql": "SELECT name FROM table_name_51 WHERE position = 'defensive end' AND round > '5'", "status": "correct"}
+{"id": "test-00578", "sql": "SELECT wicket FROM table_name_85 WHERE runs = '580'", "status": "correct"}
+{"id": "test-00579", "sql": "SELECT season FROM table_name_35 WHERE rank = '2'", "status": "correct"}
+{"id": "test-00580", "sql": "SELECT position FROM table_2508633_2 WHERE pick__number = '39'", "status": "correct"}
+{"id": "test-00581", "sql": "SELECT venue FROM table_name_38 WHERE date = '2001-05-05'", "status": "correct"}
+{"id": "test-00582", "sql": "SELECT MIN(first_elected) FROM table_1341640_11 WHERE district = 'georgia 1'", "status": "correct"}
+{"id": "test-00583", "sql": "SELECT pick FROM table_name_42 WHERE hometown_school = 'university of hawaii' AND position = 'rhp'", "status": "wrong"}
+{"id": "test-00584", "sql": "SELECT network FROM table_name_26 WHERE vidéotron__gatineau_ < 8 AND rogers_cable__ottawa_ < 8 AND call_sign = 'cjoH-dt'", "status": "correct"}
+{"id": "test-00585", "sql": "SELECT runs FROM table_name_15 WHERE player = 'b lee'", "status": "correct"}
+{"id": "test-00586", "sql": "SELECT location FROM table_name_3 WHERE authors = 'Wang Li Duan Cheng'", "status": "correct"}
+{"id": "test-00587", "sql": "SELECT char_cells FROM table_18950885_3 WHERE graphics_mode < 1.0", "status": "correct"}
+{"id": "test-00588", "sql": "SELECT director_s_ FROM table_name_13 WHERE film = 'Mi-temps'", "status": "correct"}
+{"id": "test-00589", "sql": "SELECT week FROM table_name_75 WHERE date = '1964-12-06'", "status": "wrong"}
+{"id": "test-00590", "sql": "SELECT rifle FROM table_name_94 WHERE german_gewehr_98 = '74cm'", "status": "correct"}
+{"id": "test-00591", "sql": "SELECT author FROM table_name_22 WHERE company = 'Semeio Theatre'", "status": "correct"}
+{"id": "test-00592", "sql": "SELECT representating FROM table_name_82 WHERE original_title = 'Ingenjör Andrées luftfärd'", "status": "pred_error"}
+{"id": "test-00593", "sql": "SELECT MAX(wins) FROM table_name_95 WHERE cuts_made > '17' AND starts > '25' AND top_10 < '8'", "status": "correct"}
+{"id": "test-00594", "sql": "SELECT SUM(points) FROM table_name_18 WHERE year = '2005'", "status": "wrong"}
+{"id": "test-00595", "sql": "SELECT status FROM table_23501776_18 WHERE new_points = '1720'", "status": "correct"}
+{"id": "test-00596", "sql": "SELECT player FROM table_name_67 WHERE position = 'fly-half' AND club_province = 'Munster'", "status": "correct"}
+{"id": "test-00597", "sql": "SELECT away_team, venue FROM table_name_28 WHERE venue = 'Princes Park'", "status": "wrong"}
+{"id": "test-00598", "sql": "SELECT away_team FROM table_name_28 WHERE venue = 'lake oval'", "status": "correct"}
+{"id": "test-00599", "sql": "SELECT away_team FROM table_name_28 WHERE venue = 'western oval'", "status": "correct"}
+{"id": "test-00600", "sql": "SELECT COUNT(*) FROM table_22580855_1 WHERE written_by = 'Jonathan Herron'", "status": "wrong"}
+{"id": "test-00601", "sql": "SELECT points FROM table_name_74 WHERE drawn = '3' AND played < '22' GROUP BY points HAVING AVG(points) = (SELECT AVG(points) FROM table_name_74 WHERE drawn = '3' AND played < '22')", "status": "wrong"}
+{"id": "test-00602", "sql": "SELECT round FROM table_name_85 WHERE overall = '32' AND pick__number < '4' ORDER BY round DESC LIMIT 1", "status": "wrong"}
+{"id": "test-00603", "sql": "SELECT COUNT(*) FROM table_name_45 WHERE pen_min = '54'", "status": "wrong"}
+{"id": "test-00604", "sql": "SELECT COUNT(*) FROM table_name_24 WHERE goals > 0 AND matches < 37 AND average < 1.5", "status": "wrong"}
+{"id": "test-00605", "sql": "SELECT game_site FROM table_name_44 WHERE week > 14", "status": "correct"}
+{"id": "test-00606", "sql": "SELECT team FROM table_28372291_1 WHERE average_fencers_rank = '1.33'", "status": "correct"}
+{"id": "test-00607", "sql": "SELECT wins FROM table_name_77 WHERE rank = '3'", "status": "wrong"}
+{"id": "test-00608", "sql": "SELECT margin_of_victory FROM table_name_1 WHERE runner_s__up = 'buddy gardner'", "status": "correct"}
+{"id": "test-00609", "sql": "SELECT margin_of_victory FROM table_name_1 WHERE runner_s__up = 'dave barr'", "status": "correct"}
+{"id": "test-00610", "sql": "SELECT series FROM table_name_31 WHERE final_placing = '9th' AND podiums = '2'", "status": "correct"}
+{"id": "test-00611", "sql": "SELECT founded FROM table_name_95 WHERE suburb = 'Beaudesert'", "status": "correct"}
+{"id": "test-00612", "sql": "SELECT state_province_county FROM Employees WHERE employee_address_id NOT IN ( SELECT employee_address_id FROM addresses )", "status": "wrong"}
+{"id": "test-00613", "sql": "SELECT COUNT(*) FROM table_26375386_16 WHERE vote_percentage = '9.5%'", "status": "correct"}
+{"id": "test-00614", "sql": "SELECT song_title FROM table_22457674_1 WHERE artist = 'Europe'", "status": "correct"}
+{"id": "test-00615", "sql": "SELECT became_acharya_on FROM table_name_12 WHERE name_of_acharya = 'Shree Koshalendraprasadji Maharaj'", "status": "wrong"}
+{"id": "test-00616", "sql": "SELECT COUNT(*) FROM table_23186738_6 WHERE record = '5-17'", "status": "correct"}
+{"id": "test-00617", "sql": "SELECT result FROM table_name_66 WHERE week = '13'", "status": "correct"}
+{"id": "test-00618", "sql": "SELECT weeks_at__number1 FROM table_27441210_12 WHERE artist = 'K.Maro'", "status": "wrong"}
+{"id": "test-00619", "sql": "SELECT MAX(top_10) FROM table_name_81 WHERE cuts_made = '16' AND top_25 < '13'", "status": "correct"}
+{"id": "test-00620", "sql": "SELECT name FROM table_name_53 WHERE moving_to = 'BAYER LEVERKUSEN'", "status": "correct"}
+{"id": "test-00621", "sql": "SELECT SUM(number_of_clubs) FROM table_name_30 WHERE season < '1992' AND total_wins > '3'", "status": "correct"}
+{"id": "test-00622", "sql": "SELECT valvetrain FROM table_name_12 WHERE model = 'Diesel'", "status": "wrong"}
+{"id": "test-00623", "sql": "SELECT MAX(losses) FROM table_name_91 WHERE central_murray = 'Lake Boga' AND wins < 10", "status": "correct"}
+{"id": "test-00624", "sql": "SELECT nationality FROM table_name_52 WHERE rank > '6' AND time = '2:14.95'", "status": "correct"}
+{"id": "test-00625", "sql": "SELECT percentage_of_votes FROM table_26267849_11 WHERE act = 'violinist'", "status": "correct"}
+{"id": "test-00626", "sql": "SELECT runner_s__up FROM table_name_52 WHERE date = '2009-08-02'", "status": "wrong"}
+{"id": "test-00627", "sql": "SELECT average FROM table_name_47 WHERE matches = '11'", "status": "correct"}
+{"id": "test-00628", "sql": "SELECT MAX(caps) FROM table_name_50 WHERE player = 'Glen Moss'", "status": "correct"}
+{"id": "test-00629", "sql": "SELECT season FROM table_name_31 WHERE average = '37.5'", "status": "correct"}
+{"id": "test-00630", "sql": "SELECT opponent FROM table_name_38 WHERE round = '3' AND time = 'n/a' AND rules = 'n/a'", "status": "correct"}
+{"id": "test-00631", "sql": "SELECT MIN(pupil_teacher_ratio) FROM table_name_13 WHERE city = 'Saratoga' AND students < '1213'", "status": "correct"}
+{"id": "test-00632", "sql": "SELECT constructor FROM table_name_94 WHERE grid = '6' AND laps = '49'", "status": "wrong"}
+{"id": "test-00633", "sql": "SELECT country FROM table_name_80 WHERE icao = 'vvts'", "status": "correct"}
+{"id": "test-00634", "sql": "SELECT theme, artist.name FROM exhibition JOIN artist ON exhibition.artist_id = artist.artist_id WHERE exhibition.ticket_price > (SELECT AVG(ticket_price) FROM exhibition)", "status": "correct"}
+{"id": "test-00635", "sql": "SELECT original_game FROM table_21500850_1 WHERE artist = 'Lynyrd Skynyrd'", "status": "correct"}
+{"id": "test-00636", "sql": "SELECT team FROM table_27734577_8 WHERE score = 'w 110–87'", "status": "wrong"}
+{"id": "test-00637", "sql": "SELECT laps FROM table_name_52 WHERE time_retired = '+3.370 secs' ORDER BY laps DESC LIMIT 1", "status": "wrong"}
+{"id": "test-00638", "sql": "SELECT last_name FROM Teachers WHERE teacher_id NOT IN ( SELECT teacher_id FROM Detention )", "status": "correct"}
+{"id": "test-00639", "sql": "SELECT tyre FROM table_name_77 WHERE constructor = 'Cooper-Bristol' AND driver = 'Bob Gerard'", "status": "wrong"}
+{"id": "test-00640", "sql": "SELECT margin_of_victory FROM table_name_34 WHERE tournament = 'u.s. senior open'", "status": "correct"}
+{"id": "test-00641", "sql": "SELECT ticket_price_s_ FROM table_name_56 WHERE date_s_ = '1986-09-16'", "status": "wrong"}
+{"id": "test-00642", "sql": "SELECT date FROM table_name_2 WHERE set_3 = '18-25'", "status": "correct"}
+{"id": "test-00643", "sql": "SELECT season FROM table_2817196_1 WHERE goals_against = '254'", "status": "correct"}
+{"id": "test-00644", "sql": "SELECT captain FROM table_name_28 WHERE coach = 'Giles White'", "status": "correct"}
+{"id": "test-00645", "sql": "SELECT MIN(_number) FROM table_29050051_3", "status": "correct"}
+{"id": "test-00646", "sql": "SELECT player FROM table_name_58 WHERE pick = '175'", "status": "correct"}
+{"id": "test-00647", "sql": "SELECT city_of_license FROM table_name_93 WHERE network = 'latv'", "status": "correct"}
+{"id": "test-00648", "sql": "SELECT week FROM table_17861179_1 WHERE game_site = 'Shea Stadium'", "status": "wrong"}
+{"id": "test-00649", "sql": "SELECT jump_2 FROM table_name_58 WHERE jump_1 = '7.14'", "status": "correct"}
+{"id": "test-00650", "sql": "SELECT name FROM table_name_92 WHERE license = 'gpl v2' AND current_version = '0.9.9'", "status": "correct"}
+{"id": "test-00651", "sql": "SELECT COUNT(*) FROM table_name_4 WHERE make__model = 'new flyer c40lfr'", "status": "correct"}
+{"id": "test-00652", "sql": "SELECT number_of_jews__wjc_ FROM table_name_73 WHERE metro_area = 'Los Angeles' AND rank__arda_ > '2'", "status": "wrong"}
+{"id": "test-00653", "sql": "SELECT home_team, away_team FROM table_16387653_1 WHERE away_team = 'Collingwood'", "status": "wrong"}
+{"id": "test-00654", "sql": "SELECT home_team, away_team FROM table_16387653_1 WHERE away_team = 'Richmond'", "status": "wrong"}
+{"id": "test-00655", "sql": "SELECT comparative FROM table_name_43 WHERE link = 'sourcecode webserver'", "status": "correct"}
+{"id": "test-00656", "sql": "SELECT SUM(round) FROM table_name_88 WHERE position = 'center'", "status": "correct"}
+{"id": "test-00657", "sql": "SELECT leading_lady FROM table_name_71 WHERE studio = 'Uni' AND director = 'Frank Strayer'", "status": "correct"}
+{"id": "test-00658", "sql": "SELECT genre FROM table_name_85 WHERE artist = 'Led Zeppelin'", "status": "correct"}
+{"id": "test-00659", "sql": "SELECT SUM(year) FROM table_name_4 WHERE rank < 19", "status": "correct"}
+{"id": "test-00660", "sql": "SELECT name FROM table_name_5 WHERE finals = '0 (10)'", "status": "correct"}
+{"id": "test-00661", "sql": "SELECT score FROM table_name_6 WHERE leading_scorer = 'Tyrone Hill' AND score = '20'", "status": "wrong"}
+{"id": "test-00662", "sql": "SELECT date FROM table_name_55 WHERE home = 'St. Louis'", "status": "correct"}
+{"id": "test-00663", "sql": "SELECT game FROM table_22815259_1 WHERE record = '4-0' ORDER BY game DESC LIMIT 1", "status": "wrong"}
+{"id": "test-00664", "sql": "SELECT score FROM table_name_42 WHERE away_team = 'Arsenal'", "status": "correct"}
+{"id": "test-00665", "sql": "SELECT win_percentage FROM table_name_44 WHERE team = '1989-90'", "status": "correct"}
+{"id": "test-00666", "sql": "SELECT president FROM table_name_25 WHERE media_officer = 'pete marshall' OR media_officer = 'nazar striletski'", "status": "wrong"}
+{"id": "test-00667", "sql": "SELECT director FROM table_18987377_1 WHERE film_title_used_in_nomination = 'Coup de Torchon'", "status": "correct"}
+{"id": "test-00668", "sql": "SELECT AVG(rank) AS average_rank FROM table_name_15 WHERE nation = 'West Germany' AND gold > 1", "status": "correct"}
+{"id": "test-00669", "sql": "SELECT type FROM table_name_34 WHERE opponent = 'Robert Villemain' AND record = '109–1–2'", "status": "correct"}
+{"id": "test-00670", "sql": "SELECT score FROM table_name_76 WHERE player = 'Nick Faldo'", "status": "wrong"}
+{"id": "test-00671", "sql": "SELECT release_date FROM table_name_18 WHERE release_format = 'cd' AND country = 'north america'", "status": "correct"}
+{"id": "test-00672", "sql": "SELECT tie_no FROM table_name_95 WHERE score IN ('0', '1') AND date = '9 march 1953'", "status": "correct"}
+{"id": "test-00673", "sql": "SELECT score FROM table_name_56 WHERE high_points = 'raymond felton'", "status": "wrong"}
+{"id": "test-00674", "sql": "SELECT grid FROM table_name_1 WHERE laps = '55' ORDER BY grid DESC LIMIT 1", "status": "wrong"}
+{"id": "test-00675", "sql": "SELECT total FROM table_16779068_5 WHERE one_hand_clean_ = '87.5' AND _jerk = '87.5'", "status": "wrong"}
+{"id": "test-00676", "sql": "SELECT surface FROM table_name_57 WHERE opponent = 'fernanda hermenegildo monika kochanova'", "status": "correct"}
+{"id": "test-00677", "sql": "SELECT release_date FROM table_name_19 WHERE year = '1992' AND isbn = '0'", "status": "correct"}
+{"id": "test-00678", "sql": "SELECT SUM(failures) AS total_failures FROM table_name_33 WHERE orbital_regime = 'Heliocentric' AND launches < 1", "status": "correct"}
+{"id": "test-00679", "sql": "SELECT res FROM table_name_98 WHERE event = 'Call to Arms I'", "status": "correct"}
+{"id": "test-00680", "sql": "SELECT MIN(goals_against) FROM table_name_86 WHERE lost = '8' AND goals_for = '60'", "status": "correct"}
+{"id": "test-00681", "sql": "SELECT title FROM table_13336122_7 WHERE directed_by = 'David Duchovny'", "status": "correct"}
+{"id": "test-00682", "sql": "SELECT team FROM table_17311759_6 WHERE date = '2023-01-23'", "status": "wrong"}
+{"id": "test-00683", "sql": "SELECT sub_parish__sogn_ FROM table_178389_1 WHERE church_name = 'Høyanger Kyrkje'", "status": "correct"}
+{"id": "test-00684", "sql": "SELECT COUNT(*) FROM table_178389_1 WHERE church_name = 'Høyanger Kyrkje'", "status": "correct"}
+{"id": "test-00685", "sql": "SELECT bubbles FROM table_name_12 WHERE attribute = 'onscroll'", "status": "correct"}
+{"id": "test-00686", "sql": "SELECT assists, total_points FROM table_name_29 WHERE team = 'Florida' AND total_points = '75'", "status": "correct"}
+{"id": "test-00687", "sql": "SELECT AVG(draws) FROM table_name_9 WHERE losses > '8' AND against < '1344'", "status": "correct"}
+{"id": "test-00688", "sql": "SELECT founded FROM table_name_9 WHERE nickname = 'Cardinals'", "status": "wrong"}
+{"id": "test-00689", "sql": "SELECT edition FROM table_24099476_8 WHERE opponent = 'David Nalbandian'", "status": "correct"}
+{"id": "test-00690", "sql": "SELECT power FROM table_name_48 WHERE callsign = 'DXLL'", "status": "correct"}
+{"id": "test-00691", "sql": "SELECT YEAR FROM table_name_27 WHERE tournament = 'Madrid'", "status": "pred_error"}
+{"id": "test-00692", "sql": "SELECT MAX(year) FROM table_name_98 WHERE result = '9th'", "status": "correct"}
+{"id": "test-00693", "sql": "SELECT draft FROM table_name_17 WHERE round = '9' AND pick = '171' AND player = 'Dan Wiebe Category:Articles with hCards'", "status": "correct"}
+{"id": "test-00694", "sql": "SELECT competition FROM table_name_79 WHERE score = '3-0'", "status": "correct"}
+{"id": "test-00695", "sql": "SELECT a.address_id, a.line_1, a.line_2 FROM Addresses a JOIN Students s ON a.address_id = s.current_address_id GROUP BY a.address_id ORDER BY COUNT(*) DESC LIMIT 1", "status": "correct"}
+{"id": "test-00696", "sql": "SELECT attendance FROM table_name_17 WHERE game_site = 'Veterans Stadium'", "status": "correct"}
+{"id": "test-00697", "sql": "SELECT part_6 FROM table_name_89 WHERE part_4 = 'March 2, 2008'", "status": "correct"}
+{"id": "test-00698", "sql": "SELECT townland FROM table_30120761_1 WHERE area__acres__ = '131'", "status": "correct"}
+{"id": "test-00699", "sql": "SELECT constellation FROM table_name_60 WHERE apparent_magnitude > '7.7' AND ngc_number = '7777'", "status": "correct"}
+{"id": "test-00700", "sql": "SELECT votes FROM table_name_41 WHERE candidate = 'riikka manner'", "status": "correct"}
+{"id": "test-00701", "sql": "SELECT record FROM table_name_84 WHERE attendance = '30,110'", "status": "correct"}
+{"id": "test-00702", "sql": "SELECT livery FROM table_name_33 WHERE serial_no = '83-1010'", "status": "correct"}
+{"id": "test-00703", "sql": "SELECT COUNT(*) FROM table_11071897_1 WHERE interregnum_ended = '3 months' AND duration = '6 days'", "status": "wrong"}
+{"id": "test-00704", "sql": "SELECT MAX(season) FROM table_name_61 WHERE position = '7th'", "status": "correct"}
+{"id": "test-00705", "sql": "SELECT na__350_ FROM table_13663434_1 WHERE title_and_source = 'paper wars: cannon fodder'", "status": "correct"}
+{"id": "test-00706", "sql": "SELECT COUNT(*) FROM table_13663434_1 WHERE na__350_ = 'bokumo sekai wo sukuitai: battle tournament'", "status": "wrong"}
+{"id": "test-00707", "sql": "SELECT wins FROM table_name_5 WHERE draws > 0", "status": "wrong"}
+{"id": "test-00708", "sql": "SELECT party FROM table_2668254_22 WHERE candidates = 'george mcduffie (j)'", "status": "correct"}
+{"id": "test-00709", "sql": "SELECT bats_throws FROM table_name_9 WHERE players = 'Ryan Overland Bat/Throws'", "status": "wrong"}
+{"id": "test-00710", "sql": "SELECT player, assists, games FROM table_name_72 WHERE assists = (SELECT MIN(assists) FROM table_name_72 WHERE games <= 2)", "status": "pred_error"}
+{"id": "test-00711", "sql": "SELECT result FROM table_name_36 WHERE attendance = '51,100'", "status": "correct"}
+{"id": "test-00712", "sql": "SELECT years_in_orlando FROM table_name_53 WHERE school_club_team = 'Clemson'", "status": "correct"}
+{"id": "test-00713", "sql": "SELECT fastest_lap FROM table_name_97 WHERE winning_team = 'mathiasen motorsports' AND pole_position = 'jonathan bomarito'", "status": "correct"}
+{"id": "test-00714", "sql": "SELECT COUNT(*) FROM table_30018460_1 WHERE country_territory = 'Peru'", "status": "wrong"}
+{"id": "test-00715", "sql": "SELECT dar FROM table_15887683_17 WHERE n° = '912'", "status": "correct"}
+{"id": "test-00716", "sql": "SELECT first_elected FROM table_1341472_12 ORDER BY first_elected DESC LIMIT 1", "status": "correct"}
+{"id": "test-00717", "sql": "SELECT time FROM table_name_75 WHERE release_date = '8/26/69' AND track < '19'", "status": "correct"}
+{"id": "test-00718", "sql": "SELECT * FROM table_name_58 WHERE total = (SELECT MAX(total) FROM table_name_58 WHERE to_par = '+14')", "status": "wrong"}
+{"id": "test-00719", "sql": "SELECT long FROM table_name_5 WHERE player = 'santana moss' AND att > 1", "status": "wrong"}
+{"id": "test-00720", "sql": "SELECT game FROM table_name_88 WHERE result = '126-95'", "status": "correct"}
+{"id": "test-00721", "sql": "SELECT score FROM table_name_85 WHERE home = 'Detroit' AND record = '33-18-9'", "status": "correct"}
+{"id": "test-00722", "sql": "SELECT COUNT(*) FROM table_2639433_4 WHERE viewers__in_millions_target_group_14_49_ = '0.63'", "status": "correct"}
+{"id": "test-00723", "sql": "SELECT recnet FROM table_name_51 WHERE frequency = '91.1 FM'", "status": "correct"}
+{"id": "test-00724", "sql": "SELECT result FROM table_name_97 WHERE date = '21st'", "status": "correct"}
+{"id": "test-00725", "sql": "SELECT long_ranged_weapons FROM table_27704991_1 WHERE close_ranged_weapons IN ('knife (stone)', 'knife (iron)')", "status": "wrong"}
+{"id": "test-00726", "sql": "SELECT contestant FROM table_name_7 WHERE hometown = 'santo domingo este' AND height < '1.79'", "status": "correct"}
+{"id": "test-00727", "sql": "SELECT finish FROM table_name_7 WHERE chassis = 'Mclaren'", "status": "correct"}
+{"id": "test-00728", "sql": "SELECT MAX(grid) FROM table_name_7 WHERE rider = 'Fonsi Nieto'", "status": "correct"}
+{"id": "test-00729", "sql": "SELECT COUNT(*) FROM table_name_61 WHERE highest_ranking = '–'", "status": "wrong"}
+{"id": "test-00730", "sql": "SELECT serial_numbers FROM table_name_82 WHERE year_made = '1930'", "status": "correct"}
+{"id": "test-00731", "sql": "SELECT directed_by FROM table_20704243_6 WHERE original_air_date = '2012-07-15'", "status": "wrong"}
+{"id": "test-00732", "sql": "SELECT COUNT(*) FROM table_name_3 WHERE method = 'submission' AND round = 'decision'", "status": "wrong"}
+{"id": "test-00733", "sql": "SELECT COUNT(*) FROM table_name_42 WHERE club = 'Mansfield Town' AND wins < 1", "status": "correct"}
+{"id": "test-00734", "sql": "SELECT team FROM table_27712702_11 WHERE date = 'march 27'", "status": "correct"}
+{"id": "test-00735", "sql": "SELECT condition, partial_thromboplastin_time, prothrombin_time FROM table_name_4 WHERE platelet_count = 'decreased' AND partial_thromboplastin_time = 'unaffected' AND prothrombin_time = 'unaffected'", "status": "correct"}
+{"id": "test-00736", "sql": "SELECT player FROM table_name_4 WHERE round = '27'", "status": "correct"}
+{"id": "test-00737", "sql": "SELECT area_damaged FROM table_23014685_1 WHERE target = 'King Khalid Military City'", "status": "correct"}
+{"id": "test-00738", "sql": "SELECT COUNT(*) FROM table_1929755_1 WHERE wins = '2089556'", "status": "wrong"}
+{"id": "test-00739", "sql": "SELECT draws FROM table_name_65 WHERE losses < '7' AND tallangatta_dfl = 'Mitta United'", "status": "wrong"}
+{"id": "test-00740", "sql": "SELECT language FROM table_name_15 GROUP BY language HAVING COUNT(draw) = 3", "status": "wrong"}
+{"id": "test-00741", "sql": "SELECT score FROM table_name_22 WHERE tie_no = '1'", "status": "correct"}
+{"id": "test-00742", "sql": "SELECT SUM(rating) FROM table_name_33 WHERE weekly_rank___number_ = '10' AND share < '11'", "status": "correct"}
+{"id": "test-00743", "sql": "SELECT opponent FROM table_name_80 WHERE record = '2–0'", "status": "correct"}
+{"id": "test-00744", "sql": "SELECT total FROM table_19439864_2 WHERE song = 'radio luxembourg'", "status": "correct"}
+{"id": "test-00745", "sql": "SELECT team FROM table_name_97 WHERE date = '2023-01-20'", "status": "wrong"}
+{"id": "test-00746", "sql": "SELECT road_team FROM table_name_91 WHERE home_team = 'boston' AND result = '124-101'", "status": "correct"}
+{"id": "test-00747", "sql": "SELECT year FROM table_name_79 WHERE organization = 'legatum institute'", "status": "correct"}
+{"id": "test-00748", "sql": "SELECT first_elected FROM table_1341423_13 WHERE incumbent = 'Luis Gutierrez'", "status": "wrong"}
+{"id": "test-00749", "sql": "SELECT country FROM table_name_67 WHERE season = '2006' AND team = 'FC Atyrau'", "status": "wrong"}
+{"id": "test-00750", "sql": "SELECT bush_percentage FROM table_2401326_1 WHERE kerry_percentage = '37.6%'", "status": "correct"}
+{"id": "test-00751", "sql": "SELECT nationality FROM table_name_28 WHERE name = 'hamzah idris'", "status": "correct"}
+{"id": "test-00752", "sql": "SELECT player FROM table_11734041_11 WHERE height_in_ft = '6-0'", "status": "correct"}
+{"id": "test-00753", "sql": "SELECT SUM(wins) AS total_wins FROM table_name_45 WHERE races < 56 AND titles > 0", "status": "wrong"}
+{"id": "test-00754", "sql": "SELECT MAX(attendance) FROM table_name_14 WHERE away = 'Real Juventud'", "status": "correct"}
+{"id": "test-00755", "sql": "SELECT game FROM table_13619027_9 WHERE date = 'March 26'", "status": "wrong"}
+{"id": "test-00756", "sql": "SELECT COUNT(*) FROM table_24778847_2 WHERE date_of_polling BETWEEN '2010-05-11' AND '2010-05-31' AND new_democratic = 'New Democratic'", "status": "wrong"}
+{"id": "test-00757", "sql": "SELECT MIN(grid) FROM table_name_21 WHERE laps > 7 AND driver = 'rubens barrichello'", "status": "correct"}
+{"id": "test-00758", "sql": "SELECT DISTINCT year__ceremony_ FROM table_22128871_1 WHERE result = 'nominee'", "status": "wrong"}
+{"id": "test-00759", "sql": "SELECT party FROM table_name_4 WHERE district = 'california 35'", "status": "correct"}
+{"id": "test-00760", "sql": "SELECT title_rank FROM table_name_7 WHERE character = 'arthur hastings' AND series IN ('1-8', '13')", "status": "correct"}
+{"id": "test-00761", "sql": "SELECT bronze FROM table_name_7 WHERE year = '2006'", "status": "correct"}
+{"id": "test-00762", "sql": "SELECT side FROM table_name_25 WHERE inscription = 'Vischer'", "status": "correct"}
+{"id": "test-00763", "sql": "SELECT result FROM table_name_3 WHERE film_title_used_in_nomination = 'FIREDANCER'", "status": "correct"}
+{"id": "test-00764", "sql": "SELECT season FROM table_2669287_1 WHERE viewers__in_millions_ = '10.02'", "status": "correct"}
+{"id": "test-00765", "sql": "SELECT pick__number FROM table_name_75 WHERE player = 'Chris Gomez'", "status": "wrong"}
+{"id": "test-00766", "sql": "SELECT date FROM table_20849830_1 WHERE record = '2-1'", "status": "correct"}
+{"id": "test-00767", "sql": "SELECT date FROM table_name_23 WHERE visiting_team = 'New England Patriots'", "status": "correct"}
+{"id": "test-00768", "sql": "SELECT SUM(time) FROM table_name_70 WHERE lane > 6 AND nationality = 'canada' AND react < 0.151", "status": "correct"}
+{"id": "test-00769", "sql": "SELECT year FROM table_name_88 WHERE vehicle = 'Mitsubishi'", "status": "correct"}
+{"id": "test-00770", "sql": "SELECT Name FROM Projects WHERE Code NOT IN (SELECT Code FROM AssignedTo)", "status": "wrong"}
+{"id": "test-00771", "sql": "SELECT production_code FROM table_25604014_4 WHERE directed_by = 'Sam weisman'", "status": "correct"}
+{"id": "test-00772", "sql": "SELECT format FROM table_name_78 WHERE catalogue = '148615'", "status": "correct"}
+{"id": "test-00773", "sql": "SELECT weeks_on_top FROM table_name_16 WHERE artist = 'Savage Garden'", "status": "correct"}
+{"id": "test-00774", "sql": "SELECT icao FROM table_name_1 WHERE iata = 'RBA'", "status": "correct"}
+{"id": "test-00775", "sql": "SELECT date FROM table_name_6 WHERE week > '5' AND attendance = '54,803'", "status": "correct"}
+{"id": "test-00776", "sql": "SELECT score FROM table_name_75 WHERE opponents = 'lukáš dlouhý leander paes'", "status": "correct"}
+{"id": "test-00777", "sql": "SELECT pop_density__per_km²_ FROM table_216776_2 WHERE municipal_mayor = 'Boy Quiat'", "status": "correct"}
+{"id": "test-00778", "sql": "SELECT label FROM table_name_51 WHERE catalog = '2508668'", "status": "correct"}
+{"id": "test-00779", "sql": "SELECT language FROM table_25926120_7 WHERE awardee_s_ = 're-recordist : mateen ahmad'", "status": "correct"}
+{"id": "test-00780", "sql": "SELECT MAX(total) FROM table_28677723_16 WHERE couple = 'Aylar' AND karianne_gulliksen = '8'", "status": "wrong"}
+{"id": "test-00781", "sql": "SELECT pick__number FROM table_16575609_3 WHERE college = 'Western Illinois'", "status": "correct"}
+{"id": "test-00782", "sql": "SELECT series FROM table_name_70 WHERE opponent = '@ new york rangers' AND date = 'april 22'", "status": "correct"}
+{"id": "test-00783", "sql": "SELECT attendance FROM table_name_84 WHERE date = 'september 7'", "status": "wrong"}
+{"id": "test-00784", "sql": "SELECT MAX(attendance) FROM table_name_84 WHERE date = '1962-12-16'", "status": "wrong"}
+{"id": "test-00785", "sql": "SELECT MAX(attendance) FROM table_name_84 WHERE date = '1986-09-14'", "status": "wrong"}
+{"id": "test-00786", "sql": "SELECT country FROM table_name_44 WHERE player = 'Tom Watson' AND score = '72-72' AND place = 't9'", "status": "correct"}
+{"id": "test-00787", "sql": "SELECT AVG(attendance) FROM table_name_48 WHERE date = 'September 26, 1976'", "status": "correct"}
+{"id": "test-00788", "sql": "SELECT attendance FROM table_name_48 WHERE date = 'August 8'", "status": "wrong"}
+{"id": "test-00789", "sql": "SELECT rank FROM table_26041144_11 WHERE average = '39.69'", "status": "correct"}
+{"id": "test-00790", "sql": "SELECT height FROM table_name_40 WHERE year = '1972'", "status": "correct"}
+{"id": "test-00791", "sql": "SELECT COUNT(*) FROM table_23308178_8 WHERE date = 'February 5'", "status": "wrong"}
+{"id": "test-00792", "sql": "SELECT COUNT(*) FROM table_name_21 WHERE finish < 4", "status": "correct"}
+{"id": "test-00793", "sql": "SELECT COUNT(*) FROM table_name_95 WHERE location = 'Platting Road, Lydgate'", "status": "correct"}
+{"id": "test-00794", "sql": "SELECT place FROM table_name_70 WHERE score = '68' AND player = 'christy o''connor jnr'", "status": "correct"}
+{"id": "test-00795", "sql": "SELECT date FROM table_name_4 WHERE loss = 'Aker (3–8)'", "status": "correct"}
+{"id": "test-00796", "sql": "SELECT score1 FROM table_name_9 WHERE match = '42'", "status": "correct"}
+{"id": "test-00797", "sql": "SELECT height FROM table_name_15 WHERE weight = 'kg' AND club = 'Sainte-foy' AND pos = 'cf'", "status": "correct"}
+{"id": "test-00798", "sql": "SELECT opp_team FROM table_name_49 WHERE score = '21-17'", "status": "correct"}
+{"id": "test-00799", "sql": "SELECT SUM(laps) FROM table_name_20 WHERE driver = 'Derek Warwick'", "status": "correct"}
+{"id": "test-00800", "sql": "SELECT losses FROM table_name_42 WHERE against < '1018' AND wins < '14'", "status": "wrong"}
+{"id": "test-00801", "sql": "SELECT displacement_, _configuration FROM table_name_18 WHERE emissions_co2 = '204 g/km'", "status": "wrong"}
+{"id": "test-00802", "sql": "SELECT incumbent FROM table_1342393_10 WHERE district = 'georgia 5'", "status": "correct"}
+{"id": "test-00803", "sql": "SELECT audition_city FROM table_22897967_1 WHERE callback_venue = 'hyatt regency chicago'", "status": "correct"}
+{"id": "test-00804", "sql": "SELECT p.name FROM Person p JOIN PersonFriend pf ON p.name = pf.name GROUP BY p.name ORDER BY AVG(pf.friend.age) DESC LIMIT 1", "status": "pred_error"}
+{"id": "test-00805", "sql": "SELECT COUNT(*) FROM table_name_21 WHERE decile = 'state' AND name = 'chertsey school'", "status": "wrong"}
+{"id": "test-00806", "sql": "SELECT calorie FROM table_name_64 WHERE watt_hour = '1'", "status": "correct"}
+{"id": "test-00807", "sql": "SELECT date FROM table_22822559_4 WHERE team = 'Pistons' AND team = 'Toronto'", "status": "wrong"}
+{"id": "test-00808", "sql": "SELECT COUNT(*) FROM Vehicles", "status": "correct"}
+{"id": "test-00809", "sql": "SELECT resolution FROM table_name_96 WHERE network = 'Canal de las Estrellas'", "status": "correct"}
+{"id": "test-00810", "sql": "SELECT episodes FROM table_name_79 WHERE tv_station = 'tbs' AND japanese_title = '今夜ひとりのベッドで'", "status": "wrong"}
+{"id": "test-00811", "sql": "SELECT tie_no FROM table_name_46 WHERE home_team = 'Middlesbrough'", "status": "correct"}
+{"id": "test-00812", "sql": "SELECT COUNT(*) FROM table_name_8 WHERE february = 40 AND record = '15-5'", "status": "wrong"}
+{"id": "test-00813", "sql": "SELECT Price FROM publication WHERE Publisher IN ('Person', 'Wiley')", "status": "correct"}
+{"id": "test-00814", "sql": "SELECT candidates FROM table_1341453_15 WHERE incumbent = 'Jerry Costello'", "status": "correct"}
+{"id": "test-00815", "sql": "SELECT corporate_name FROM table_28367242_1 WHERE area__km²_ = '15.63'", "status": "correct"}
+{"id": "test-00816", "sql": "SELECT original_title FROM table_17641206_4 WHERE viewership = '5.04 million'", "status": "correct"}
+{"id": "test-00817", "sql": "SELECT year FROM table_name_14 WHERE finish = '12th' AND record = '23-36'", "status": "correct"}
+{"id": "test-00818", "sql": "SELECT flange_thickness__mm_ FROM table_2071644_2 WHERE weight__kg_m_ = '19.9'", "status": "correct"}
+{"id": "test-00819", "sql": "SELECT attendance FROM table_name_8 WHERE opponent = 'Florida Panthers'", "status": "wrong"}
+{"id": "test-00820", "sql": "SELECT date_of_appointment FROM table_name_60 WHERE outgoing_manager = 'Petrik Sander'", "status": "correct"}
+{"id": "test-00821", "sql": "SELECT series FROM table_name_35 WHERE title = 'Tokio Jokio' AND director = 'Norm McCabe'", "status": "correct"}
+{"id": "test-00822", "sql": "SELECT crowd FROM table_name_60 WHERE venue = 'Victoria Park'", "status": "wrong"}
+{"id": "test-00823", "sql": "SELECT date_of_appointment FROM table_name_38 WHERE team = 'AEK' AND replaced_by = 'Christos Kassianos'", "status": "correct"}
+{"id": "test-00824", "sql": "SELECT total FROM table_name_71 WHERE rank = '8' AND bronze >= '1' AND silver > '1'", "status": "wrong"}
+{"id": "test-00825", "sql": "SELECT COUNT(*) FROM table_25655781_17", "status": "wrong"}
+{"id": "test-00826", "sql": "SELECT record FROM table_name_85 WHERE date = 'November 27' AND home = 'Edmonton oilers' AND visitor = 'Chicago Blackhawks'", "status": "correct"}
+{"id": "test-00827", "sql": "SELECT record FROM table_23916539_3 WHERE location = 'Clarke Stadium'", "status": "correct"}
+{"id": "test-00828", "sql": "SELECT m.name, b.name AS branch_name FROM member m JOIN membership_register_branch mr ON m.member_id = mr.member_id JOIN branch b ON mr.branch_id = b.branch_id ORDER BY mr.register_year", "status": "wrong"}
+{"id": "test-00829", "sql": "SELECT winning_team FROM table_10706879_3 WHERE name = 'Los Angeles Times 500'", "status": "correct"}
+{"id": "test-00830", "sql": "SELECT home_team, away_team, home_team_score FROM table_16388506_1 WHERE away_team = 'fremantle'", "status": "pred_error"}
+{"id": "test-00831", "sql": "SELECT score FROM table_name_81 WHERE date = 'June 28'", "status": "correct"}
+{"id": "test-00832", "sql": "SELECT score FROM table_name_81 WHERE date = '2023-04-10'", "status": "wrong"}
+{"id": "test-00833", "sql": "SELECT score FROM table_name_81 WHERE date = 'December 22'", "status": "correct"}
+{"id": "test-00834", "sql": "SELECT score FROM table_name_81 WHERE date = '2005-02-23'", "status": "wrong"}
+{"id": "test-00835", "sql": "SELECT high_points FROM table_name_18 WHERE game < 10 AND high_assists = 'Chauncey Billups (8)'", "status": "correct"}
+{"id": "test-00836", "sql": "SELECT capacity FROM table_name_54 WHERE locality = 'Heaton Chapel'", "status": "wrong"}
+{"id": "test-00837", "sql": "SELECT race FROM table_name_57 WHERE winning_horse = 'Dominican' AND distance = '1-1/16'", "status": "wrong"}
+{"id": "test-00838", "sql": "SELECT notes FROM table_name_94 WHERE position = '12'", "status": "wrong"}
+{"id": "test-00839", "sql": "SELECT school_club_team FROM table_10015132_21 WHERE years_in_toronto = '2004-05'", "status": "correct"}
+{"id": "test-00840", "sql": "SELECT mix_pack FROM table_23649244_2 WHERE artist_2 = 'Eminem'", "status": "correct"}
+{"id": "test-00841", "sql": "SELECT yellow_jersey FROM table_275506_1 WHERE distance__km_ = '125'", "status": "correct"}
+{"id": "test-00842", "sql": "SELECT win__percentage FROM table_name_60 WHERE win__percentage = '67%'", "status": "wrong"}
+{"id": "test-00843", "sql": "SELECT MIN(gold) FROM table_name_92 WHERE total < 5 AND bronze > 2", "status": "correct"}
+{"id": "test-00844", "sql": "SELECT LNER FROM table_name_86 WHERE class = '3'", "status": "correct"}
+{"id": "test-00845", "sql": "SELECT martin_mcguinness FROM table_name_3 WHERE seán_gallagher = 'Sean Gallagher' AND martin_mcguinness = 'Martin McGuinness'", "status": "wrong"}
+{"id": "test-00846", "sql": "SELECT surface FROM table_name_50 WHERE partner = 'Paula Ormaechea'", "status": "correct"}
+{"id": "test-00847", "sql": "SELECT zip_code FROM weather WHERE mean_visibility_miles < 10", "status": "wrong"}
+{"id": "test-00848", "sql": "SELECT inclination FROM table_name_9 WHERE mass >= '6.6 +1.1 −1.0'", "status": "wrong"}
+{"id": "test-00849", "sql": "SELECT COUNT(*) FROM table_16864968_8 WHERE date = '2009-03-27'", "status": "wrong"}
+{"id": "test-00850", "sql": "SELECT directed_by, COUNT(*) AS num_show_times FROM film GROUP BY directed_by ORDER BY num_show_times DESC LIMIT 1", "status": "wrong"}
+{"id": "test-00851", "sql": "SELECT AVG(prom__m_) FROM table_name_75 WHERE height__m_ > '733' AND class = 'Hewitt' AND peak = 'Kirk Fell East Top'", "status": "correct"}
+{"id": "test-00852", "sql": "SELECT goals FROM table_24565004_20 WHERE nationality = 'algeria'", "status": "pred_error"}
+{"id": "test-00853", "sql": "SELECT bronze FROM table_name_61 WHERE rank = '19' ORDER BY bronze DESC LIMIT 1", "status": "wrong"}
+{"id": "test-00854", "sql": "SELECT player FROM table_name_24 WHERE date = 'May 10, 1999'", "status": "correct"}
+{"id": "test-00855", "sql": "SELECT team FROM table_name_80 WHERE losses = '7' AND goals_for = '55'", "status": "correct"}
+{"id": "test-00856", "sql": "SELECT candidates FROM table_2668336_17 WHERE district = 'North Carolina 10'", "status": "correct"}
+{"id": "test-00857", "sql": "SELECT bleeding_time FROM table_14006_1 WHERE platelet_count = 'decreased' AND prothrombin_time = 'prolonged'", "status": "correct"}
+{"id": "test-00858", "sql": "SELECT couple FROM table_name_98 WHERE dance = 'jive' AND score = '21'", "status": "wrong"}
+{"id": "test-00859", "sql": "SELECT COUNT(*) FROM table_1341930_38 WHERE candidates = 'Alvin Bush' AND incumbent = 'Alvin Bush'", "status": "wrong"}
+{"id": "test-00860", "sql": "SELECT capacity FROM table_name_69 WHERE head_coach = 'Rainer Kraft'", "status": "wrong"}
+{"id": "test-00861", "sql": "SELECT weight FROM table_name_28 WHERE height = '196' AND date_of_birth = '24.07.1977'", "status": "wrong"}
+{"id": "test-00862", "sql": "SELECT fastest_lap FROM table_2454550_1 WHERE location = 'Phoenix, Arizona'", "status": "correct"}
+{"id": "test-00863", "sql": "SELECT high_rebounds FROM table_22871316_6 WHERE high_assists = 'Brandon Jennings (8)'", "status": "correct"}
+{"id": "test-00864", "sql": "SELECT AVG(laps) FROM table_name_71 WHERE manufacturer = 'yamaha' AND rider = 'garry mccoy' AND grid < 4", "status": "correct"}
+{"id": "test-00865", "sql": "SELECT chassis FROM table_name_94 WHERE year = 1981", "status": "wrong"}
+{"id": "test-00866", "sql": "SELECT overall FROM table_name_95 WHERE date = 'February 4, 1964'", "status": "correct"}
+{"id": "test-00867", "sql": "SELECT domestic FROM table_name_61 WHERE cargo__tonnes_ = '25866'", "status": "wrong"}
+{"id": "test-00868", "sql": "SELECT week FROM table_name_99 WHERE record = '12-2'", "status": "correct"}
+{"id": "test-00869", "sql": "SELECT COUNT(*) FROM table_name_99 WHERE record = '1–0'", "status": "correct"}
+{"id": "test-00870", "sql": "SELECT game FROM table_name_93 WHERE record = '5-1-3' ORDER BY game LIMIT 1", "status": "wrong"}
+{"id": "test-00871", "sql": "SELECT MIN(game) FROM table_name_93 WHERE record = '3–33'", "status": "correct"}
+{"id": "test-00872", "sql": "SELECT role FROM table_name_38 WHERE year = '2005'", "status": "correct"}
+{"id": "test-00873", "sql": "SELECT series__number FROM table_17467147_1 WHERE written_by = 'Debra J. Fisher' AND written_by = 'Erika Messer' AND directed_by = 'Patrick Norris'", "status": "correct"}
+{"id": "test-00874", "sql": "SELECT position FROM table_name_93 WHERE player = 'Hedo Türkoğlu'", "status": "correct"}
+{"id": "test-00875", "sql": "SELECT position FROM table_name_93 WHERE player = 'Sue Bird'", "status": "correct"}
+{"id": "test-00876", "sql": "SELECT result FROM table_14984039_1 WHERE date = 'October 14, 1956'", "status": "correct"}
+{"id": "test-00877", "sql": "SELECT player FROM table_name_60 WHERE to_par = '-1' AND score = '71-68-76=215'", "status": "correct"}
+{"id": "test-00878", "sql": "SELECT athlete FROM table_17417383_6 WHERE round_of_32 = 'l 1–10' AND athlete = 'enkhzorig ( mgl )'", "status": "wrong"}
+{"id": "test-00879", "sql": "SELECT score FROM table_name_9 WHERE money__$_ = '5000'", "status": "wrong"}
+{"id": "test-00880", "sql": "SELECT first_title FROM table_name_41 WHERE wins < '8' AND country = 'Canada'", "status": "wrong"}
+{"id": "test-00881", "sql": "SELECT COUNT(*) FROM table_24319661_3 WHERE us_viewers__million_ = '3.81'", "status": "correct"}
+{"id": "test-00882", "sql": "SELECT status FROM table_name_86 WHERE against = '44'", "status": "correct"}
+{"id": "test-00883", "sql": "SELECT height FROM table_name_25 WHERE city = 'Des Moines'", "status": "wrong"}
+{"id": "test-00884", "sql": "SELECT college_junior_club_team FROM table_name_85 WHERE round < 3", "status": "correct"}
+{"id": "test-00885", "sql": "SELECT career FROM table_name_38 WHERE player = 'Andriy Husyn'", "status": "correct"}
+{"id": "test-00886", "sql": "SELECT doubles_w_l FROM table_10023387_1 WHERE years_played = '1968'", "status": "wrong"}
+{"id": "test-00887", "sql": "SELECT rank_on_channel FROM table_24222929_4 WHERE title = 'mooning' OR title = 'crooning'", "status": "wrong"}
+{"id": "test-00888", "sql": "SELECT rank_on_channel FROM table_24222929_4 WHERE title = 'pilot'", "status": "correct"}
+{"id": "test-00889", "sql": "SELECT COUNT(*) FROM table_22753245_1 WHERE margin = 'L. Adaikalaraj C' AND party = 'Indian national congress'", "status": "wrong"}
+{"id": "test-00890", "sql": "SELECT score FROM table_name_66 WHERE date = '2023-11-15'", "status": "wrong"}
+{"id": "test-00891", "sql": "SELECT score FROM table_name_66 WHERE date = 'april 28'", "status": "correct"}
+{"id": "test-00892", "sql": "SELECT score FROM table_name_66 WHERE date = 'August 5'", "status": "correct"}
+{"id": "test-00893", "sql": "SELECT COUNT(*) FROM table_name_74 WHERE enrollment = '49 Marion' AND mascot = 'Warriors'", "status": "wrong"}
+{"id": "test-00894", "sql": "SELECT MIN(enrollment) FROM table_11658094_1 WHERE institution = 'Barton College'", "status": "correct"}
+{"id": "test-00895", "sql": "SELECT AVG(runner_up) FROM table_name_62 WHERE university = 'National University' AND total_championships > '2'", "status": "correct"}
+{"id": "test-00896", "sql": "SELECT date_of_vacancy FROM table_name_78 WHERE team = 'Vitória de Guimarães'", "status": "correct"}
+{"id": "test-00897", "sql": "SELECT COUNT(*) FROM table_name_4 WHERE round > '8' AND college = 'fresno state'", "status": "correct"}
+{"id": "test-00898", "sql": "SELECT m.director, m.title, r.stars FROM Movie m JOIN Rating r ON m.mID = r.mID WHERE m.director IS NOT NULL ORDER BY r.stars DESC LIMIT 1 GROUP BY m.director", "status": "pred_error"}
+{"id": "test-00899", "sql": "SELECT title, stars FROM Movie JOIN Rating ON Movie.mID = Rating.mID WHERE stars = (SELECT MIN(stars) FROM Rating WHERE mID IN (SELECT mID FROM Movie WHERE director = (SELECT director FROM Movie LIMIT 1)))", "status": "wrong"}
+{"id": "test-00900", "sql": "SELECT MIN(podiums) FROM table_name_82 WHERE starts > '6' AND finishes > '5'", "status": "wrong"}
+{"id": "test-00901", "sql": "SELECT host_country___countries FROM table_name_3 WHERE year = '2007'", "status": "correct"}
+{"id": "test-00902", "sql": "SELECT stadium FROM table_name_75 WHERE stadium = 'Stadio Silvio Piola'", "status": "wrong"}
+{"id": "test-00903", "sql": "SELECT acquis_chapters_open_closed, membership_application FROM table_name_44 WHERE membership_application = '2009-04-28'", "status": "wrong"}
+{"id": "test-00904", "sql": "SELECT broadcast FROM table_26842217_18 WHERE time = '7:00pm' AND home_team = 'Mississippi State'", "status": "correct"}
+{"id": "test-00905", "sql": "SELECT MIN(draws) FROM table_name_83 WHERE goal_difference = '0:2' AND wins > '0'", "status": "correct"}
+{"id": "test-00906", "sql": "SELECT film_name FROM table_name_63 WHERE year = '2002'", "status": "correct"}
+{"id": "test-00907", "sql": "SELECT COUNT(*) FROM table_24108789_6 WHERE events = '3031'", "status": "wrong"}
+{"id": "test-00908", "sql": "SELECT COUNT(*) FROM table_name_1 WHERE nation = 'Bulgaria'", "status": "wrong"}
+{"id": "test-00909", "sql": "SELECT COUNT(*) FROM table_name_57 WHERE points = '15' AND drawn < 3", "status": "wrong"}
+{"id": "test-00910", "sql": "SELECT Destroyed_by_Employee_ID, COUNT(*) AS Num_Documents FROM Documents_to_be_destroyed GROUP BY Destroyed_by_Employee_ID", "status": "correct"}
+{"id": "test-00911", "sql": "SELECT DISTINCT Destroyed_by_Employee_ID FROM Documents_to_be_destroyed", "status": "correct"}
+{"id": "test-00912", "sql": "SELECT name FROM table_name_42 WHERE listed = '11/21/1989'", "status": "correct"}
+{"id": "test-00913", "sql": "SELECT expected_end_date FROM table_name_3 WHERE target_approach = 'Notes'", "status": "correct"}
+{"id": "test-00914", "sql": "SELECT high_rebounds FROM table_11961582_10 WHERE date = '2023-04-23'", "status": "wrong"}
+{"id": "test-00915", "sql": "SELECT MAX(date) FROM table_name_97 WHERE u_boats_destroyed__pola_ = '1'", "status": "correct"}
+{"id": "test-00916", "sql": "SELECT circuit FROM table_2446333_2 WHERE country = 'France' OR country = 'Portugal'", "status": "wrong"}
+{"id": "test-00917", "sql": "SELECT SUM(losses) AS total_losses FROM table_name_54 WHERE byes > 0", "status": "correct"}
+{"id": "test-00918", "sql": "SELECT share FROM table_16993379_1 WHERE viewers__millions_ = '3.11'", "status": "wrong"}
+{"id": "test-00919", "sql": "SELECT COUNT(*) FROM table_name_89 WHERE opponent = '@ los angeles kings' AND game > 4", "status": "wrong"}
+{"id": "test-00920", "sql": "SELECT position FROM table_name_54 WHERE pick__number = '45'", "status": "correct"}
+{"id": "test-00921", "sql": "SELECT designation FROM table_name_86 WHERE qualification = 'm.tech (e.c.e)'", "status": "correct"}
+{"id": "test-00922", "sql": "SELECT winning_driver FROM table_name_13 WHERE pole_position = 'jenson button' AND fastest_lap = 'michael schumacher' AND constructor = 'ferrari'", "status": "correct"}
+{"id": "test-00923", "sql": "SELECT introduced, withdrawn FROM table_name_31 WHERE introduced = '1955' AND withdrawn = '1955'", "status": "wrong"}
+{"id": "test-00924", "sql": "SELECT label FROM table_name_38 WHERE format = 'CD' AND date = '2002-06-25'", "status": "wrong"}
+{"id": "test-00925", "sql": "SELECT location FROM table_name_77 WHERE wrestler = 'chris jones'", "status": "correct"}
+{"id": "test-00926", "sql": "SELECT interregnum_ended FROM table_name_78 WHERE duration = '3 months, 6 days'", "status": "correct"}
+{"id": "test-00927", "sql": "SELECT college FROM table_26533354_8 WHERE player = 'david carter'", "status": "correct"}
+{"id": "test-00928", "sql": "SELECT COUNT(*) FROM table_14425454_1 WHERE time = '4:40 PM'", "status": "correct"}
+{"id": "test-00929", "sql": "SELECT AVG(apps) FROM table_name_43 WHERE goals < 0 AND club = 'Seattle Sounders FC'", "status": "correct"}
+{"id": "test-00930", "sql": "SELECT california FROM table_17425749_1 WHERE alaska = 'tennessee'", "status": "correct"}
+{"id": "test-00931", "sql": "SELECT res FROM table_name_65 WHERE method = 'submission (guillotine choke)' AND opponent = 'tom bolger'", "status": "correct"}
+{"id": "test-00932", "sql": "SELECT mar_3 FROM table_name_35 WHERE poll = 'baseball america (top 25)'", "status": "correct"}
+{"id": "test-00933", "sql": "SELECT mascot FROM table_name_16 WHERE location = 'Mishawaka'", "status": "correct"}
+{"id": "test-00934", "sql": "SELECT name FROM table_17941111_2 WHERE s BETWEEN '0-100 km/hs' AND '2.0 8v'", "status": "wrong"}
+{"id": "test-00935", "sql": "SELECT year FROM table_name_81 WHERE sport = 'soccer' AND college = 'Virginia'", "status": "wrong"}
+{"id": "test-00936", "sql": "SELECT SUM(goal_difference) AS total_goal_difference FROM table_name_4 WHERE goals_against = '30' AND played < '18'", "status": "wrong"}
+{"id": "test-00937", "sql": "SELECT saka_era FROM table_name_77 WHERE months_in_malayalam_era = 'MEDAM'", "status": "correct"}
+{"id": "test-00938", "sql": "SELECT crowd FROM table_name_64 WHERE away_team = 'Footscray'", "status": "wrong"}
+{"id": "test-00939", "sql": "SELECT MAX(crowd) FROM table_name_64 WHERE away_team = 'Carlton'", "status": "correct"}
+{"id": "test-00940", "sql": "SELECT year FROM table_name_3 WHERE director = 'christophe barratier'", "status": "wrong"}
+{"id": "test-00941", "sql": "SELECT MIN(events) FROM table_name_14 WHERE cuts_made = '17' AND top_25 < '8'", "status": "correct"}
+{"id": "test-00942", "sql": "SELECT MAX(total) FROM table_name_65 WHERE bronze < '1' AND gold > '0'", "status": "correct"}
+{"id": "test-00943", "sql": "SELECT manner_of_departure FROM table_27683516_3 WHERE date_of_vacancy = '28 September 2010'", "status": "correct"}
+{"id": "test-00944", "sql": "SELECT present FROM table_27298240_28 WHERE present = 'mogu'", "status": "wrong"}
+{"id": "test-00945", "sql": "SELECT pick FROM table_name_66 WHERE name = 'johnny holloway'", "status": "wrong"}
+{"id": "test-00946", "sql": "SELECT project FROM table_name_92 WHERE missile = 'agni-iii'", "status": "correct"}
+{"id": "test-00947", "sql": "SELECT date FROM table_name_23 WHERE rank = '2'", "status": "correct"}
+{"id": "test-00948", "sql": "SELECT engine FROM table_name_77 WHERE entrant = 'dr ing f porsche kg' AND chassis = 'porsche rsk (f2)'", "status": "correct"}
+{"id": "test-00949", "sql": "SELECT MAX(runs_scored) FROM table_21486890_1", "status": "correct"}
+{"id": "test-00950", "sql": "SELECT d_44_√ FROM table_name_27 WHERE d_46_√ = 'd 26'", "status": "correct"}
+{"id": "test-00951", "sql": "SELECT location FROM table_name_72 WHERE capacity = '101,119'", "status": "correct"}
+{"id": "test-00952", "sql": "SELECT score_final FROM table_name_86 WHERE apparatus = 'ribbon'", "status": "correct"}
+{"id": "test-00953", "sql": "SELECT MIN(ties) FROM table_name_10 WHERE losses = '7' AND games_played < '10'", "status": "correct"}
+{"id": "test-00954", "sql": "SELECT bronze FROM table_name_20 WHERE silver = '2' AND nation = 'Italy'", "status": "correct"}
+{"id": "test-00955", "sql": "SELECT runner_up FROM table_28601467_1 WHERE winner = 'Ireland' AND points = 59", "status": "pred_error"}
+{"id": "test-00956", "sql": "SELECT interview FROM table_name_86 WHERE state = 'Texas' AND average > '9.531'", "status": "wrong"}
+{"id": "test-00957", "sql": "SELECT tries_against FROM table_name_52 WHERE club = 'cwmtwrch rfc'", "status": "correct"}
+{"id": "test-00958", "sql": "SELECT opponent FROM table_name_30 WHERE round > 2", "status": "correct"}
+{"id": "test-00959", "sql": "SELECT lane FROM table_name_57 WHERE rank = '3'", "status": "wrong"}
+{"id": "test-00960", "sql": "SELECT location FROM table_name_86 WHERE mascot = 'Lancers'", "status": "correct"}
+{"id": "test-00961", "sql": "SELECT COUNT(*) FROM table_24399615_10 WHERE bbc_three_weekly_ranking = '6'", "status": "correct"}
+{"id": "test-00962", "sql": "SELECT high_rebounds FROM table_name_73 WHERE date = 'November 29'", "status": "correct"}
+{"id": "test-00963", "sql": "SELECT round FROM table_name_40 WHERE venue = 'canberra stadium'", "status": "correct"}
+{"id": "test-00964", "sql": "SELECT COUNT(DISTINCT Team) FROM match_season", "status": "correct"}
+{"id": "test-00965", "sql": "SELECT COUNT(*) FROM table_20466963_9 WHERE guest_1 = 'Des Kelly' AND guest_4 = 'Des Kelly'", "status": "wrong"}
+{"id": "test-00966", "sql": "SELECT rank FROM table_19870086_24 WHERE player = 'adam gilchrist'", "status": "wrong"}
+{"id": "test-00967", "sql": "SELECT time FROM table_name_57 WHERE opponent = 'Shinya Aoki'", "status": "correct"}
+{"id": "test-00968", "sql": "SELECT MAX(mintage) FROM table_name_46 WHERE year > '2008' AND artist = 'Royal Canadian Mint Engravers Artist'", "status": "wrong"}
+{"id": "test-00969", "sql": "SELECT rank FROM table_name_44 WHERE games = '37' AND points > '613'", "status": "wrong"}
+{"id": "test-00970", "sql": "SELECT appearances FROM table_24565004_2 WHERE name = 'bernard allou'", "status": "pred_error"}
+{"id": "test-00971", "sql": "SELECT tries_for FROM table_name_2 WHERE club = 'waunarlwydd rfc'", "status": "correct"}
+{"id": "test-00972", "sql": "SELECT total FROM table_name_18 WHERE total < '5' AND bronze < '0'", "status": "wrong"}
+{"id": "test-00973", "sql": "SELECT team FROM table_name_68 WHERE driver = 'Jean Alesi' AND engine_† = 'Acer 01A'", "status": "correct"}
+{"id": "test-00974", "sql": "SELECT round FROM table_name_16 WHERE pick > '10' AND college = 'Purdue'", "status": "correct"}
+{"id": "test-00975", "sql": "SELECT transmission FROM table_name_32 WHERE trim = 'xe'", "status": "wrong"}
+{"id": "test-00976", "sql": "SELECT MAX(attendance) FROM table_name_40 WHERE result = 'L 6-28'", "status": "correct"}
+{"id": "test-00977", "sql": "SELECT constructor FROM table_name_65 WHERE race = 'United States Grand Prix'", "status": "correct"}
+{"id": "test-00978", "sql": "SELECT COUNT(*) FROM table_name_52 WHERE played = '22' AND losing_bp = '2' AND club = 'Merthyr RFC'", "status": "wrong"}
+{"id": "test-00979", "sql": "SELECT date FROM table_name_94 WHERE pole_position = 'michael devaney'", "status": "correct"}
+{"id": "test-00980", "sql": "SELECT high_assists FROM table_name_18 WHERE date = 'November 1'", "status": "correct"}
+{"id": "test-00981", "sql": "SELECT location FROM table_name_41 WHERE wrestler = 'super parka' AND reign = '2'", "status": "correct"}
+{"id": "test-00982", "sql": "SELECT purpose FROM table_name_96 WHERE location = 'enewetak' AND name = 'cactus' AND purpose = 'runit'", "status": "correct"}
+{"id": "test-00983", "sql": "SELECT age_on_mission FROM table_name_81 WHERE name = 'Stu Roosa' ORDER BY age_on_mission LIMIT 1", "status": "correct"}
+{"id": "test-00984", "sql": "SELECT week FROM table_name_18 WHERE attendance = '65272'", "status": "wrong"}
+{"id": "test-00985", "sql": "SELECT record FROM table_name_12 WHERE loss = 'Alexander (5-2)'", "status": "correct"}
+{"id": "test-00986", "sql": "SELECT constructor FROM table_name_13 WHERE driver = 'Jenson Button'", "status": "correct"}
+{"id": "test-00987", "sql": "SELECT viewers__in_millions_ FROM table_1849243_1 WHERE run_time = '23'", "status": "wrong"}
+{"id": "test-00988", "sql": "SELECT home_team AS home_team_score FROM table_name_50 WHERE away_team = 'Richmond'", "status": "correct"}
+{"id": "test-00989", "sql": "SELECT home_team FROM table_name_50 WHERE away_team = 'scborough'", "status": "wrong"}
+{"id": "test-00990", "sql": "SELECT home_team FROM table_name_50 WHERE away_team = 'Footscray'", "status": "correct"}
+{"id": "test-00991", "sql": "SELECT home_team FROM table_name_50 WHERE away_team = 'North Melbourne'", "status": "correct"}
+{"id": "test-00992", "sql": "SELECT launch_site FROM table_name_71 WHERE cospar_id_satcat_№ = '2003-041a'", "status": "correct"}
+{"id": "test-00993", "sql": "SELECT played FROM table_name_18 WHERE lost > 9 AND points < 15 AND position < 12 AND drawn < 2", "status": "wrong"}
+{"id": "test-00994", "sql": "SELECT operates FROM table_name_5 WHERE terminus = 'downtown transit center'", "status": "wrong"}
+{"id": "test-00995", "sql": "SELECT gas_name FROM table_21350772_2 WHERE gas_name = 'Carbon Dioxide'", "status": "wrong"}
+{"id": "test-00996", "sql": "SELECT gas_name FROM table_21350772_2 WHERE gas_name = 'Nitrous Oxide'", "status": "wrong"}
+{"id": "test-00997", "sql": "SELECT gas_name FROM table_21350772_2 WHERE gas_name = 'Sulfur Hexafluoride'", "status": "wrong"}
+{"id": "test-00998", "sql": "SELECT launched FROM table_name_91 WHERE laid_down = '14 august 1942'", "status": "correct"}
+{"id": "test-00999", "sql": "SELECT result FROM table_1341897_45 WHERE incumbent = 'Lindley Beckworth'", "status": "correct"}

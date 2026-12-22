@@ -1,0 +1,199 @@
+{
+  "test_examples": 1000,
+  "gold_returns_rows_on_some_db": 0.873,
+  "systems": {
+    "base-0.6b": {
+      "execution_accuracy": 0.559,
+      "execution_accuracy_ci95": [
+        0.528,
+        0.59
+      ],
+      "exact_match": 0.374,
+      "execution_accuracy_when_gold_returns_rows": 0.5616279069767441,
+      "status_counts": {
+        "wrong": 397,
+        "correct": 559,
+        "pred_error": 44
+      },
+      "by_category": {
+        "aggregate": {
+          "n": 275,
+          "execution_accuracy": 0.4072727272727273
+        },
+        "filter only": {
+          "n": 689,
+          "execution_accuracy": 0.637155297532656
+        },
+        "group/order": {
+          "n": 4,
+          "execution_accuracy": 0.5
+        },
+        "join": {
+          "n": 22,
+          "execution_accuracy": 0.0
+        },
+        "nested": {
+          "n": 10,
+          "execution_accuracy": 0.6
+        }
+      },
+      "generation_seconds": 1548.9,
+      "model": "Qwen/Qwen3-0.6B",
+      "adapter": null
+    },
+    "lora-0.6b": {
+      "execution_accuracy": 0.856,
+      "execution_accuracy_ci95": [
+        0.834,
+        0.877
+      ],
+      "exact_match": 0.74,
+      "execution_accuracy_when_gold_returns_rows": 0.850412249705536,
+      "status_counts": {
+        "correct": 856,
+        "wrong": 129,
+        "pred_error": 15
+      },
+      "by_category": {
+        "aggregate": {
+          "n": 275,
+          "execution_accuracy": 0.8036363636363636
+        },
+        "filter only": {
+          "n": 689,
+          "execution_accuracy": 0.9056603773584906
+        },
+        "group/order": {
+          "n": 4,
+          "execution_accuracy": 0.5
+        },
+        "join": {
+          "n": 22,
+          "execution_accuracy": 0.18181818181818182
+        },
+        "nested": {
+          "n": 10,
+          "execution_accuracy": 0.5
+        }
+      },
+      "generation_seconds": 1747.1,
+      "model": "Qwen/Qwen3-0.6B",
+      "adapter": "out/lora"
+    },
+    "base-1.7b": {
+      "execution_accuracy": 0.656,
+      "execution_accuracy_ci95": [
+        0.626,
+        0.686
+      ],
+      "exact_match": 0.459,
+      "execution_accuracy_when_gold_returns_rows": 0.6540664375715922,
+      "status_counts": {
+        "wrong": 317,
+        "correct": 656,
+        "pred_error": 27
+      },
+      "by_category": {
+        "aggregate": {
+          "n": 275,
+          "execution_accuracy": 0.44727272727272727
+        },
+        "filter only": {
+          "n": 689,
+          "execution_accuracy": 0.7518142235123367
+        },
+        "group/order": {
+          "n": 4,
+          "execution_accuracy": 0.75
+        },
+        "join": {
+          "n": 22,
+          "execution_accuracy": 0.2727272727272727
+        },
+        "nested": {
+          "n": 10,
+          "execution_accuracy": 0.6
+        }
+      },
+      "generation_seconds": 4474.3,
+      "model": "Qwen/Qwen3-1.7B",
+      "adapter": null
+    }
+  },
+  "comparisons": {
+    "lora-0.6b:base-0.6b": {
+      "difference": 0.29699999999999993,
+      "difference_ci95": [
+        0.265,
+        0.329
+      ],
+      "right_only_in_lora-0.6b": 324,
+      "right_only_in_base-0.6b": 27
+    },
+    "lora-0.6b:base-1.7b": {
+      "difference": 0.19999999999999996,
+      "difference_ci95": [
+        0.169,
+        0.231
+      ],
+      "right_only_in_lora-0.6b": 244,
+      "right_only_in_base-1.7b": 44
+    }
+  },
+  "split": {
+    "source": "b-mc2/sql-create-context@9d80a6a118b838d9defc3798d659a54a2ac2ff37",
+    "rows": 78577,
+    "train": 75868,
+    "val": 199,
+    "test": 1000,
+    "dropped": {
+      "duplicates": 1,
+      "gold_does_not_run": 24,
+      "train_gold_does_not_run": 1484
+    }
+  },
+  "training": {
+    "base_model": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "trainable_params": 10092544,
+    "total_params": 606142464,
+    "examples_planned": 4000,
+    "examples_seen": 4000,
+    "optimizer_steps": 250,
+    "planned_steps": 250,
+    "stopped_early": false,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "lr": 0.0002,
+    "max_len": 384,
+    "bf16": false,
+    "bf16_requested": false,
+    "grad_checkpointing": true,
+    "train_seconds": 9515.1,
+    "examples_per_second": 0.42,
+    "val_loss_before": 0.9639,
+    "val_loss_after": 0.056,
+    "loss_check": {
+      "model_loss": 1.15173,
+      "answer_only_loss": 1.15173
+    },
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "threads": 4,
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "rss_mb": 5058,
+    "peak_rss_mb": 5941
+  }
+}

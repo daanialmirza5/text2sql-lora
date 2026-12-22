@@ -9,8 +9,50 @@ fine-tuning and with **Qwen3-1.7B** (about three times larger, not fine-tuned).
 Everything runs on free GitHub Actions CPU runners: no GPU and no paid API.
 Predictions are scored by **running** the SQL, not by comparing strings.
 
-> **Status:** the code, tests and pipeline are complete. The first full run is in
-> progress, and this README will report its numbers when it finishes.
+## Result
+
+**After LoRA training on 4,000 examples (2.6 hours on a 4-core CPU), Qwen3-0.6B goes from
+55.9% to 85.6% execution accuracy on 1,000 test questions about tables it never saw in
+training, and beats the untuned Qwen3-1.7B (65.6%).**
+
+| System | Execution accuracy (95% CI) | Exact match | Invalid or failing SQL |
+|---|---|---|---|
+| base-0.6b | 55.9% (52.8 to 59.0) | 37.4% | 4.4% |
+| **lora-0.6b** | **85.6% (83.4 to 87.7)** | 74.0% | 1.5% |
+| base-1.7b | 65.6% (62.6 to 68.6) | 45.9% | 2.7% |
+
+Paired differences (same questions): LoRA vs base 0.6B **+29.7 points** (95% CI +26.5 to
++32.9; 324 questions right only with LoRA, 27 only without); LoRA vs base 1.7B **+20.0
+points** (+16.9 to +23.1).
+
+| Query type | n | base-0.6b | lora-0.6b | base-1.7b |
+|---|---|---|---|---|
+| aggregate | 275 | 40.7% | 80.4% | 44.7% |
+| filter only | 689 | 63.7% | 90.6% | 75.2% |
+| join | 22 | 0.0% | 18.2% | 27.3% |
+| group/order | 4 | 50.0% | 50.0% | 75.0% |
+| nested | 10 | 60.0% | 50.0% | 60.0% |
+
+What the adapter learned, judging from the predictions it fixes:
+
+- **The dataset's conventions more than SQL itself.** The base models often write valid SQL
+  that answers a slightly different question: a reformatted value (`'2023-05-26'` for
+  "may 26"), a shortened one (`'Texas'` for "texas stadium"), a missing aggregate (`total`
+  where the label says `MAX(total)`), or the two columns of a "team 1 / team 2" table
+  swapped. The adapter learns how this dataset's labels are written.
+- **Joins stay weak.** Most test questions are single-table (WikiSQL-style); on the 22 join
+  questions the tuned model gets 18%, below the larger untuned model. Group/order and
+  nested queries are too few (4 and 10) to read anything into.
+- **Not measured:** how much of the gain carries over to other text-to-SQL benchmarks
+  (Spider, BIRD) or to real databases.
+
+Training: 250 optimizer steps, validation loss on the answers 0.964 → 0.056, peak memory
+5.9 GB. Files: [results/report.md](results/report.md),
+[results/metrics.json](results/metrics.json),
+[results/train_log.json](results/train_log.json), every prediction in
+[results/predictions/](results/predictions/), the run:
+[Experiment #50950665770](https://github.com/daanialmirza5/text2sql-lora/actions/runs/50950665770).
+The adapter is attached to the [v1.0 release](https://github.com/daanialmirza5/text2sql-lora/releases/tag/v1.0).
 
 ## What is measured
 
@@ -50,8 +92,8 @@ Some choices are worth stating:
   the schema). They're removed from every split, and the counts are recorded.
 - **The test's power is reported.** When the gold query returns no rows on any database,
   any query that runs and returns nothing also "matches". The report gives the share of
-  test examples where the gold query does return rows (84%) and the accuracy on those
-  examples alone.
+  test examples where the gold query does return rows (87%) and the accuracy on those
+  examples alone (base 0.6B 56.2%, LoRA 85.0%, base 1.7B 65.4%).
 
 These rules are covered by unit tests in [`tests/`](tests/), including equivalent
 rewrites that must pass and wrong filters, columns and thresholds that must fail.
@@ -69,6 +111,19 @@ projections of Qwen3-0.6B:
 It runs on a 4-core CPU runner with a time budget. If the budget runs out, it saves what
 it has, and `train_log.json` records how many examples were actually seen.
 
+Three things it took to make that work on free runners:
+
+- **float32, not bfloat16.** Runners are assigned different CPUs. On an AMD EPYC 7763, which
+  has no hardware bfloat16, PyTorch emulates it: one 5-hour run got through 96 examples.
+  In float32 the same machine trains at 0.41 examples/s (0.42 on the AMD EPYC 9V45 that ran
+  the final run), so `--bf16` now falls back to float32 unless the CPU has AVX-512 BF16 or AMX.
+- **Output layer only where there is a label.** Qwen3's vocabulary is 151,936 tokens wide;
+  computing it only at answer positions (checked against the model's own loss on the first
+  batch) cut peak memory in a short test from 11.7 GB to 8.4 GB. An earlier 5-hour run had
+  lost its runner, most likely to memory.
+- **Gradient checkpointing.** In float32 a long batch held 13.5 GB of a 16 GB runner; with
+  checkpointing the full run peaked at 5.9 GB.
+
 ## Run it
 
 ```bash
@@ -77,9 +132,9 @@ python -m t2s.data --out data                             # pinned download + sc
 
 pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-train.txt
-python -m t2s.train --examples 6000 --max-minutes 300 --bf16
-python -m t2s.generate --name lora-0.6b --adapter out/lora --bf16
-python -m t2s.generate --name base-0.6b --bf16
+python -m t2s.train --examples 4000 --max-minutes 270 --grad-checkpointing
+python -m t2s.generate --name lora-0.6b --adapter out/lora
+python -m t2s.generate --name base-0.6b
 python -m t2s.score --systems base-0.6b lora-0.6b --compare lora-0.6b:base-0.6b
 ```
 
